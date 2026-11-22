@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC MFD configurator</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#35E0C2}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:17px;font-weight:600;margin:0}header span{color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:14px 18px}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+h2{font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--muted)}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+label span.v{color:var(--muted);min-width:38px;text-align:right}small{color:var(--muted)}
+input[type=range]{flex:1;min-width:0}input[type=color]{width:44px;height:26px;border:1px solid var(--line);background:none;padding:0}
+select,button,textarea,input[type=text],input[type=number],input:not([type]),input[type=file]{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#stage{display:flex;justify-content:center;overflow:auto}#stage>svg{width:100%;max-width:900px;height:auto;border-radius:8px}
+.deck{display:grid;grid-template-columns:repeat(5,124px);gap:10px;padding:14px;background:#0b0d10;border-radius:16px;width:max-content}
+#who,#status{color:var(--muted);font-size:12px;margin-top:6px;min-height:16px}#status{color:var(--accent)}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;padding:6px 4px}.tabs button.on{border-color:var(--accent);color:var(--accent)}
+.toggles label{justify-content:flex-start}textarea{width:100%;height:80px;font:12px ui-monospace,monospace}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:0 18px 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer}.card.sel{border-color:var(--accent)}
+.card svg{width:100%;height:auto;display:block;border-radius:5px}.card div{font-size:12px;margin-top:4px}.card small{font-size:11px;display:block}
+</style></head><body>
+<header><h1>Star Citizen MFD configurator</h1><span id="sub"></span></header>
+<main>
+<section>
+  <div class="row"><select id="shipSel" aria-label="Ship"></select><select id="wfSel" aria-label="Wireframe"></select>
+    <select id="preview" aria-label="Preview"><option value="deck">Stream Deck 5×3</option><option value="wire">Wireframe 1280×720</option></select></div>
+  <div id="stage"></div><div id="who"></div><div id="status"></div>
+  <div class="panel"><h2 style="margin-top:0">Preview (stands in for telemetry)</h2>
+    <div class="row">Gear <select id="gearState"><option value="up">Up</option><option value="moving">Moving</option><option value="down">Down</option></select>
+      Weapons <select id="weaponState"><option value="off">Safe</option><option value="armed">Armed</option><option value="firing">Firing</option></select>
+      VTOL <select id="vtolState"><option value="off">Off</option><option value="on">On</option></select></div>
+    <div class="row">Shield hit <button data-hit="front">Front</button><button data-hit="rear">Rear</button><button data-hit="left">Left</button><button data-hit="right">Right</button><button data-hit="all">All</button></div>
+    <div class="row">Alarm <button data-alarm="hit">Shield hit</button><button data-alarm="hull">Hull hit</button><button data-alarm="collision">Collision</button><button data-alarm="fire">Fire</button><small>press again to stop · deck keys are clickable</small></div>
+  </div>
+</section>
+<aside>
+  <div class="tabs"><button data-tab="style" class="on">Style</button><button data-tab="layout">Deck</button><button data-tab="fx">Effects</button><button data-tab="db">Database</button></div>
+  <div class="panel tabp" id="tab-style"><div id="styleCtl"></div>
+    <h2>Save this style for</h2>
+    <div class="row"><button id="saveShip">This ship</button><button id="saveWf">This wireframe</button><button id="saveDefault">All ships</button></div>
+    <div class="row"><button id="clearShip">Clear ship override</button><button id="clearWf">Clear wireframe override</button><button id="resetStyle">Factory style</button></div>
+    <small>A ship uses its own style, else its wireframe's, else the default. ● marks an override.</small></div>
+  <div class="panel tabp" id="tab-layout" hidden><div id="layoutCtl"></div></div>
+  <div class="panel tabp" id="tab-fx" hidden><div id="fxCtl"></div></div>
+  <div class="panel tabp" id="tab-db" hidden>
+    <h2 style="margin-top:0">Ship database</h2>
+    <label>Load <input type="file" id="dbFile" accept=".json,application/json"></label>
+    <div class="toggles"><label><input type="checkbox" id="embedWf" checked> Include wireframe shapes in the file</label></div>
+    <div class="row"><button id="dlDb">Download database</button><button id="cpDb">Copy database JSON</button></div>
+    <small>Styles and effects are saved inside sc_mfd_shipdb.json under "mfd"; per-ship styles sit on each ship. Put the file in the MFD's config folder (~/.config/sc-mfd/). The MFD picks up a changed file within a few seconds.</small>
+    <h2>Settings only</h2>
+    <div class="row"><button id="cpMfd">Copy settings</button><button id="applyMfd">Apply from box</button><button id="resetMfd">Reset settings</button></div>
+    <textarea id="box" placeholder="Paste settings or a database JSON here, then Apply from box"></textarea></div>
+</aside>
+</main>
+<div id="gallery"></div>
+<script>
+const WF_DATA = {"schema_version":1,"coordinates":"x -1 tail..+1 nose; y 0..1 fraction of half-width (outlines are the starboard half, mirrored); z height as fraction of half-length. Ship items in sc_mfd_shipdb.json use the same x and y.","default_style":{"line_width":3,"line_color":"#35E0C2","line_opacity":1.0,"detail_width_ratio":0.55,"detail_opacity":0.8,"fill_color":"#35E0C2","fill_opacity":0.0,"background":"#06131A","background_opacity":1.0,"icon_size":0.08,"icon_outline":"#06131A","icon_colors":{"off":"#5F6B73","armed":"#F5B83D","firing":"#F05252","gear_down":"#4ADE80","gear_moving":"#F5B83D","vtol_on":"#38BDF8","utility":"#C084FC","access":"#E5E7EB"},"show":{"gear":true,"weapons":true,"turrets":true,"utility":true,"vtol":true,"access":false},"view":{"mode":"top","yaw":35,"pitch":30},"margin":0.08},"wireframes":{"hoverbike":{"id":"hoverbike","name":"Hoverbike","aspect":0.3,"parts":[{"outline":[[1,0.15],[0.7,0.45],[0.2,0.6],[-0.4,0.6],[-0.8,0.5],[-1,0.25]],"z_top":0.14,"z_bottom":-0.084,"mirror":true},{"outline":[[0.1,0],[0.1,0.35],[-0.35,0.35],[-0.35,0]],"z_top":0.24,"z_bottom":0.14,"mirror":true,"name":"seat"}],"gear":[[0.6,0.3],[-0.6,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"X1, Nox, Pulse, Dragonfly, HoverQuad"},"power_suit":{"id":"power_suit","name":"Power suit","aspect":0.9,"parts":[{"outline":[[0.6,0.2],[0.55,0.5],[0.1,0.55],[-0.5,0.5],[-0.6,0.2]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[0.55,0.65],[0.55,0.95],[-0.25,0.95],[-0.25,0.65]],"z_top":0.22,"z_bottom":-0.1,"mirror":true,"name":"arm"}],"gear":[[0.0,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"ATLS family"},"snub_pod":{"id":"snub_pod","name":"Snub pod","aspect":0.75,"parts":[{"outline":[[1,0.1],[0.8,0.4],[0.3,0.55],[-0.4,0.55],[-0.8,0.4],[-1,0.15]],"z_top":0.2,"z_bottom":-0.12,"mirror":true},{"outline":[[0.1,0.5],[0.1,1],[-0.3,1],[-0.45,0.5]],"z_top":0.06,"z_bottom":-0.02,"mirror":true,"name":"stub wing"},{"outline":[[0.35,0],[0.35,0.2],[0.85,0.2],[0.85,0]],"z_top":0.28,"z_bottom":0.168,"mirror":true,"name":"canopy"}],"gear":[[0.55,0],[-0.5,0.4]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Fury, P-52, P-72, 85X, Pitbull, MPUV"},"delta_fighter":{"id":"delta_fighter","name":"Delta fighter","aspect":0.95,"parts":[{"outline":[[1,0.04],[0.6,0.14],[0.1,0.38],[-0.6,0.95],[-0.82,0.95],[-0.9,0.38],[-1,0.2]],"z_top":0.12,"z_bottom":-0.072,"mirror":true},{"outline":[[0.2,0],[0.2,0.08],[0.65,0.08],[0.65,0]],"z_top":0.22,"z_bottom":0.132,"mirror":true,"name":"canopy"}],"gear":[[0.6,0],[-0.4,0.3]],"details":[[[0.95,0,0.12],[-0.95,0,0.12]],[[0.1,0.38,0.08],[-0.6,0.9,0.05]]],"example_ships":"Gladius, Sabre, Arrow, Talon, Eclipse, Gladiator, Hawk"},"straight_wing_fighter":{"id":"straight_wing_fighter","name":"Straight-wing fighter","aspect":1.0,"parts":[{"outline":[[1,0.06],[0.6,0.16],[-1,0.2]],"z_top":0.16,"z_bottom":-0.096,"mirror":true},{"outline":[[0.25,0.15],[0.25,1],[-0.15,1],[-0.25,0.15]],"z_top":0.06,"z_bottom":-0.02,"mirror":true,"name":"wing"},{"outline":[[-0.75,0.15],[-0.75,0.45],[-1,0.45],[-1,0.15]],"z_top":0.1,"z_bottom":0,"mirror":true,"name":"tail"},{"outline":[[0.3,0],[0.3,0.1],[0.75,0.1],[0.75,0]],"z_top":0.26,"z_bottom":0.156,"mirror":true,"name":"canopy"}],"gear":[[0.55,0],[-0.2,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Hornets, F8 Lightning, Hurricane, Buccaneer, Wolf, Meteor"},"wide_span_fighter":{"id":"wide_span_fighter","name":"Wide-span fighter","aspect":1.3,"parts":[{"outline":[[1,0.05],[0.5,0.12],[-1,0.15]],"z_top":0.15,"z_bottom":-0.09,"mirror":true},{"outline":[[0.15,0.1],[-0.05,1],[-0.35,1],[-0.4,0.1]],"z_top":0.1,"z_bottom":0.04,"mirror":true,"name":"upper wing"},{"outline":[[0.05,0.1],[-0.15,0.85],[-0.4,0.85],[-0.45,0.1]],"z_top":-0.04,"z_bottom":-0.1,"mirror":true,"name":"lower wing"},{"outline":[[0.3,0],[0.3,0.07],[0.7,0.07],[0.7,0]],"z_top":0.24,"z_bottom":0.144,"mirror":true,"name":"canopy"}],"gear":[[0.5,0],[-0.3,0.2]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Scorpius, Ares"},"slender_light_plane":{"id":"slender_light_plane","name":"Slender light plane","aspect":0.5,"parts":[{"outline":[[1,0.04],[0.7,0.18],[0.3,0.22],[-1,0.18]],"z_top":0.18,"z_bottom":-0.108,"mirror":true},{"outline":[[0.2,0.2],[0.05,1],[-0.15,1],[-0.25,0.2]],"z_top":0.06,"z_bottom":-0.02,"mirror":true,"name":"wing"},{"outline":[[-0.8,0.2],[-0.9,0.5],[-1,0.5],[-1,0.2]],"z_top":0.12,"z_bottom":0,"mirror":true,"name":"tail"},{"outline":[[0.35,0],[0.35,0.14],[0.75,0.14],[0.75,0]],"z_top":0.28,"z_bottom":0.168,"mirror":true,"name":"canopy"}],"gear":[[0.7,0],[-0.1,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Aurora, 100 series, Herald, Mantis, Guardian"},"compact_plane":{"id":"compact_plane","name":"Compact plane","aspect":0.8,"parts":[{"outline":[[1,0.06],[0.6,0.25],[-1,0.3]],"z_top":0.18,"z_bottom":-0.108,"mirror":true},{"outline":[[0.15,0.3],[-0.05,1],[-0.35,1],[-0.4,0.3]],"z_top":0.07,"z_bottom":-0.02,"mirror":true,"name":"wing"},{"outline":[[0.25,0],[0.25,0.16],[0.7,0.16],[0.7,0]],"z_top":0.28,"z_bottom":0.168,"mirror":true,"name":"canopy"}],"gear":[[0.65,0],[-0.15,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Mustang, Avenger, 300 series, Razor, M50, M80"},"mining_salvage_arms":{"id":"mining_salvage_arms","name":"Mining / salvage arms","aspect":0.6,"parts":[{"outline":[[0.4,0.3],[0.3,0.55],[-0.85,0.55],[-1,0.35]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[1,0.12],[1,0.32],[0.35,0.38],[0.35,0.15]],"z_top":0.14,"z_bottom":0,"mirror":true,"name":"arm"},{"outline":[[0.95,0.0],[0.95,0.12],[0.8,0.12],[0.8,0.0]],"z_top":0.1,"z_bottom":0,"mirror":false,"name":"tool head"}],"gear":[[0.25,0.45],[-0.75,0.45]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Prospector, Golem, Vulture, Fortune, Salvation"},"shuttle_pod":{"id":"shuttle_pod","name":"Shuttle / scout pod","aspect":0.7,"parts":[{"outline":[[1,0.2],[0.8,0.6],[0.4,0.75],[-0.8,0.75],[-1,0.5]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[-0.4,0.75],[-0.4,1],[-1,1],[-1,0.75]],"z_top":0.18,"z_bottom":-0.05,"mirror":true,"name":"engine pod"},{"outline":[[0.55,0],[0.55,0.3],[0.9,0.3],[0.9,0]],"z_top":0.38,"z_bottom":0.22799999999999998,"mirror":true,"name":"canopy"}],"gear":[[0.6,0.4],[-0.6,0.5]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Cutter, Pisces, Intrepid, Skylark, Terrapin"},"twin_boom":{"id":"twin_boom","name":"Twin-boom heavy fighter","aspect":1.0,"parts":[{"outline":[[1,0.08],[0.5,0.25],[-0.35,0.25],[-0.45,0.1]],"z_top":0.2,"z_bottom":-0.12,"mirror":true},{"outline":[[0.6,0.55],[0.6,0.8],[-1,0.8],[-1,0.55]],"z_top":0.16,"z_bottom":-0.08,"mirror":true,"name":"boom"},{"outline":[[0.1,0.25],[0.1,0.55],[-0.2,0.55],[-0.2,0.25]],"z_top":0.08,"z_bottom":0,"mirror":true,"name":"wing root"},{"outline":[[0.4,0],[0.4,0.12],[0.85,0.12],[0.85,0]],"z_top":0.3,"z_bottom":0.18,"mirror":true,"name":"canopy"}],"gear":[[0.65,0],[-0.6,0.67]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Vanguard"},"long_gunship":{"id":"long_gunship","name":"Long gunship","aspect":0.6,"parts":[{"outline":[[1,0.08],[0.7,0.25],[0.2,0.35],[-1,0.35]],"z_top":0.25,"z_bottom":-0.15,"mirror":true},{"outline":[[0.1,0.35],[0.1,0.75],[-0.6,0.75],[-0.6,0.35]],"z_top":0.08,"z_bottom":-0.02,"mirror":true,"name":"wing"},{"outline":[[-0.1,0.75],[-0.1,1],[-0.65,1],[-0.65,0.75]],"z_top":0.16,"z_bottom":-0.1,"mirror":true,"name":"engine nacelle"},{"outline":[[0.55,0],[0.55,0.15],[0.9,0.15],[0.9,0]],"z_top":0.33,"z_bottom":0.198,"mirror":true,"name":"canopy"}],"gear":[[0.75,0],[-0.35,0.6]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Redeemer, Retaliator, Valkyrie, Paladin, Asgard"},"broad_multirole":{"id":"broad_multirole","name":"Broad multi-role","aspect":0.95,"parts":[{"outline":[[1,0.15],[0.7,0.45],[0,0.7],[-0.6,1],[-1,1],[-1,0.3]],"z_top":0.22,"z_bottom":-0.132,"mirror":true},{"outline":[[0.55,0],[0.55,0.2],[0.9,0.2],[0.9,0]],"z_top":0.32,"z_bottom":0.192,"mirror":true,"name":"canopy"}],"gear":[[0.6,0.2],[-0.65,0.6]],"details":[[[0.95,0,0.22],[-0.95,0,0.22]],[[0.7,0.45,0.15],[-0.95,0.45,0.15]]],"example_ships":"Spirit, Corsair"},"medium_freighter":{"id":"medium_freighter","name":"Medium freighter","aspect":0.65,"parts":[{"outline":[[1,0.12],[0.7,0.35],[-1,0.42]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[0.2,0.42],[0.2,0.9],[-0.7,0.9],[-0.7,0.42]],"z_top":0.14,"z_bottom":-0.06,"mirror":true,"name":"engine wing"},{"outline":[[-0.4,0],[-0.4,0.3],[-1,0.3],[-1,0]],"z_top":0.32,"z_bottom":0.3,"mirror":false,"name":"cargo roof"},{"outline":[[0.6,0],[0.6,0.2],[0.95,0.2],[0.95,0]],"z_top":0.38,"z_bottom":0.22799999999999998,"mirror":true,"name":"canopy"}],"gear":[[0.75,0],[-0.6,0.35]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Cutlass, Freelancer, Zeus, Nomad, MOLE, MOTH"},"rotating_wing":{"id":"rotating_wing","name":"Rotating-wing","aspect":0.7,"parts":[{"outline":[[1,0.08],[0.6,0.3],[-1,0.25]],"z_top":0.22,"z_bottom":-0.132,"mirror":true},{"outline":[[0.1,0.3],[0.1,1],[-0.3,1],[-0.3,0.3]],"z_top":0.06,"z_bottom":-0.02,"mirror":true,"name":"rotating wing"},{"outline":[[0.45,0],[0.45,0.15],[0.85,0.15],[0.85,0]],"z_top":0.3,"z_bottom":0.18,"mirror":true,"name":"canopy"}],"gear":[[0.6,0],[-0.5,0.25]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Reliant"},"spine_hauler":{"id":"spine_hauler","name":"Spine hauler","aspect":0.3,"parts":[{"outline":[[1,0.3],[0.85,0.55],[0.7,0.55],[0.7,0.12],[-0.75,0.12],[-0.75,0.7],[-1,0.7],[-1,0.05]],"z_top":0.12,"z_bottom":-0.072,"mirror":true},{"outline":[[0.6,0.12],[0.6,0.75],[0.3,0.75],[0.3,0.12]],"z_top":0.25,"z_bottom":-0.2,"mirror":true,"name":"cargo"},{"outline":[[0.25,0.12],[0.25,0.75],[-0.05,0.75],[-0.05,0.12]],"z_top":0.25,"z_bottom":-0.2,"mirror":true,"name":"cargo"},{"outline":[[-0.1,0.12],[-0.1,0.75],[-0.4,0.75],[-0.4,0.12]],"z_top":0.25,"z_bottom":-0.2,"mirror":true,"name":"cargo"}],"gear":[[0.85,0.3],[0.1,0.45],[-0.85,0.5]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Hull A/B/C, Caterpillar, Ironclad"},"block_freighter":{"id":"block_freighter","name":"Block freighter","aspect":0.6,"parts":[{"outline":[[1,0.3],[0.85,0.6],[0.6,0.7],[-1,0.7]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[-0.6,0.7],[-0.6,1],[-1,1],[-1,0.7]],"z_top":0.18,"z_bottom":-0.1,"mirror":true,"name":"engine pod"},{"outline":[[0.7,0],[0.7,0.25],[0.95,0.25],[0.95,0]],"z_top":0.36,"z_bottom":0.216,"mirror":true,"name":"canopy"}],"gear":[[0.7,0.4],[-0.1,0.55],[-0.8,0.55]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"RAFT, Starlancer"},"wide_body_transport":{"id":"wide_body_transport","name":"Wide-body transport","aspect":0.75,"parts":[{"outline":[[1,0.2],[0.8,0.35],[-0.8,0.35],[-1,0.2]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[0.3,0.35],[0,1],[-0.3,1],[-0.3,0.35]],"z_top":0.12,"z_bottom":0.06,"mirror":true,"name":"wing"},{"outline":[[-0.75,0.3],[-0.9,0.55],[-1,0.55],[-1,0.3]],"z_top":0.3,"z_bottom":0.2,"mirror":true,"name":"tail"},{"outline":[[0.75,0],[0.75,0.2],[0.95,0.2],[0.95,0]],"z_top":0.36,"z_bottom":0.216,"mirror":true,"name":"canopy"}],"gear":[[0.75,0],[-0.1,0.3],[-0.5,0.3]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Hercules, Galaxy, Liberator, Mercury, Apollo, Hermes"},"starfarer_tanker":{"id":"starfarer_tanker","name":"Bulbous tanker","aspect":0.45,"parts":[{"outline":[[1,0.2],[0.8,0.5],[0.5,0.6],[-0.2,0.6],[-0.4,0.9],[-0.7,0.9],[-0.9,0.6],[-1,0.4]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[0.7,0],[0.7,0.25],[0.95,0.25],[0.95,0]],"z_top":0.36,"z_bottom":0.216,"mirror":true,"name":"canopy"}],"gear":[[0.7,0.3],[-0.55,0.6]],"details":[[[0.95,0,0.3],[-0.95,0,0.3]],[[-0.4,0.88,0.2],[-0.4,-0.88,0.2]],[[-0.7,0.88,0.2],[-0.7,-0.88,0.2]]],"example_ships":"Starfarer"},"sleek_explorer":{"id":"sleek_explorer","name":"Sleek explorer","aspect":0.55,"parts":[{"outline":[[1,0.05],[0.6,0.35],[0,0.55],[-0.5,0.55],[-0.75,1],[-1,1],[-1,0.25]],"z_top":0.2,"z_bottom":-0.12,"mirror":true},{"outline":[[0.4,0],[0.4,0.15],[0.75,0.15],[0.75,0]],"z_top":0.3,"z_bottom":0.18,"mirror":true,"name":"canopy"}],"gear":[[0.65,0],[-0.2,0.3],[-0.8,0.7]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"400i, 600i, Carrack, Constellation, Tiburon"},"warship_capital":{"id":"warship_capital","name":"Warship capital","aspect":0.5,"parts":[{"outline":[[1,0.08],[0.4,0.45],[-0.3,0.55],[-0.6,0.8],[-1,0.8],[-1,0.2]],"z_top":0.18,"z_bottom":-0.108,"mirror":true},{"outline":[[-0.25,0],[-0.25,0.2],[-0.6,0.2],[-0.6,0]],"z_top":0.38,"z_bottom":0.18,"mirror":true,"name":"superstructure"}],"gear":[[0.4,0.3],[-0.1,0.35],[-0.7,0.5]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Idris, Javelin, Polaris, Perseus, Hammerhead, Mauler"},"salvage_capital":{"id":"salvage_capital","name":"Salvage capital","aspect":0.75,"parts":[{"outline":[[0.6,0.3],[0.5,0.55],[-0.85,0.55],[-1,0.35]],"z_top":0.3,"z_bottom":-0.18,"mirror":true},{"outline":[[1,0.06],[1,0.2],[0.55,0.28],[0.55,0.06]],"z_top":0.15,"z_bottom":0,"mirror":true,"name":"claw arm"},{"outline":[[-0.15,0.55],[-0.15,1],[-0.85,1],[-0.85,0.55]],"z_top":0.14,"z_bottom":-0.06,"mirror":true,"name":"sponson"},{"outline":[[0.45,0],[0.45,0.2],[0.1,0.2],[0.1,0]],"z_top":0.42,"z_bottom":0.3,"mirror":false,"name":"bridge"}],"gear":[[0.4,0.4],[-0.75,0.75]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Reclaimer"},"luxury_yacht":{"id":"luxury_yacht","name":"Luxury yacht","aspect":0.4,"parts":[{"outline":[[1,0.05],[0.7,0.35],[0.2,0.6],[-0.4,0.65],[-0.8,1],[-1,0.9],[-1,0.3]],"z_top":0.22,"z_bottom":-0.132,"mirror":true},{"outline":[[0.3,0],[0.3,0.3],[-0.2,0.3],[-0.2,0]],"z_top":0.34,"z_bottom":0.22,"mirror":true,"name":"upper deck"}],"gear":[[0.5,0.3],[-0.5,0.45]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"890 Jump"},"vanduul_crescent":{"id":"vanduul_crescent","name":"Vanduul crescent","aspect":0.75,"parts":[{"outline":[[1,0.05],[0.4,0.15],[-1,0.15]],"z_top":0.14,"z_bottom":-0.084,"mirror":true},{"outline":[[0.5,0.15],[0.6,0.5],[0.3,1],[-0.1,0.9],[0.1,0.5],[-0.2,0.15]],"z_top":0.06,"z_bottom":-0.02,"mirror":true,"name":"blade"}],"gear":[[0.5,0],[-0.5,0.15]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Blade, Glaive, Scythe, Stinger"},"xian_banu_organic":{"id":"xian_banu_organic","name":"Alien organic (Xi'an, Banu, Tevarin)","aspect":1.2,"parts":[{"outline":[[1,0.1],[0.7,0.3],[0.4,0.7],[0.1,1],[-0.3,0.95],[-0.6,0.6],[-1,0.3]],"z_top":0.14,"z_bottom":-0.084,"mirror":true},{"outline":[[0.4,0],[0.4,0.12],[0.75,0.12],[0.75,0]],"z_top":0.22,"z_bottom":0.132,"mirror":true,"name":"canopy"}],"gear":[[0.5,0],[-0.4,0.4]],"details":[[[0.95,0,0.14],[-0.95,0,0.14]],[[0.4,0.7,0.08],[-0.3,0.9,0.06]]],"example_ships":"Khartu-al, San'tok.yai, Defender, Prowler"},"gatac_flowing":{"id":"gatac_flowing","name":"Gatac flowing","aspect":0.9,"parts":[{"outline":[[1,0.1],[0.6,0.4],[0.2,0.5],[0,0.9],[-0.4,1],[-0.7,0.7],[-1,0.4]],"z_top":0.2,"z_bottom":-0.12,"mirror":true},{"outline":[[-0.3,0.0],[-0.4,0.25],[-0.9,0.25],[-1,0.0]],"z_top":0.36,"z_bottom":0.2,"mirror":false,"name":"dorsal fin"}],"gear":[[0.5,0.2],[-0.5,0.5]],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Syulen, Hyun, Railen, Tyilui"},"light_ground":{"id":"light_ground","name":"Light ground vehicle","aspect":0.6,"parts":[{"outline":[[1,0.6],[0.9,0.8],[-0.9,0.8],[-1,0.6]],"z_top":0.25,"z_bottom":-0.15,"mirror":true},{"outline":[[0.85,0.8],[0.85,1],[0.45,1],[0.45,0.8]],"z_top":0.12,"z_bottom":-0.12,"mirror":true,"name":"wheel"},{"outline":[[-0.45,0.8],[-0.45,1],[-0.85,1],[-0.85,0.8]],"z_top":0.12,"z_bottom":-0.12,"mirror":true,"name":"wheel"}],"gear":[],"details":[[[0.95,0,0],[-0.95,0,0]]],"example_ships":"Cyclone, Ursa, STV, UTV, PTV, Mule, ROC, Lynx"},"heavy_ground":{"id":"heavy_ground","name":"Heavy ground vehicle","aspect":0.45,"parts":[{"outline":[[1,0.6],[0.85,0.82],[-1,0.82]],"z_top":0.28,"z_bottom":-0.168,"mirror":true},{"outline":[[0.95,0.82],[0.95,1],[-1,1],[-1,0.82]],"z_top":0.14,"z_bottom":-0.14,"mirror":true,"name":"track"},{"outline":[[0.25,0],[0.25,0.4],[-0.35,0.4],[-0.35,0]],"z_top":0.42,"z_bottom":0.28,"mirror":true,"name":"turret"}],"gear":[],"details":[[[0.25,0,0.42],[1.15,0,0.42]]],"example_ships":"Ballista, Nova, Centurion, Spartan, Storm, MTC, MDC"}}};
+let DB = {"schema_version":3,"note":"Demo ships with approximate mounts. Load your own sc_mfd_shipdb.json (Database tab) for all ships.","ships":[{"name":"Reclaimer","class_name":"AEGS_Reclaimer","telemetry_key":"AEGS_Reclaimer","wireframe":"salvage_capital","length_m":155,"width_m":118,"notes":"demo entry","turrets":[{"kind":"manned_turret","x":0.32,"y":0},{"kind":"manned_turret","x":-0.62,"y":0},{"kind":"remote_turret","x":-0.25,"y":0.5,"mirror":true},{"kind":"pdc","x":0.15,"y":0.45,"mirror":true},{"kind":"pdc","x":-0.85,"y":0.35,"mirror":true}],"utility":[{"x":0.95,"y":0},{"x":0.78,"y":0.15,"mirror":true},{"x":0.5,"y":0.22,"mirror":true}],"landing_gear":{"layout":"template","legs":[]}},{"name":"300i","class_name":"ORIG_300i","wireframe":"compact_plane","length_m":24,"width_m":15.5,"notes":"demo entry","weapons":[{"type":"gun","x":0.5,"y":0.4,"mirror":true},{"type":"missile_rack","x":-0.1,"y":0.6,"mirror":true}],"landing_gear":{"layout":"template","legs":[]}}]};
+/* ------------------------------------------------------------------ renderer
+   renderSVG(wireframe, ship|null, style, view{mode,yaw,pitch,width,height,grid}, states{gear,weapon,vtol})
+   Pure function: returns an SVG string. This is the piece to reuse in the MFD app. */
+/* esc(): every value from a ship database or saved settings goes through it before it goes into HTML or SVG */
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const safeStyle = o => Array.isArray(o) ? o.map(safeStyle) : (o && typeof o === "object") ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, safeStyle(v)])) : (typeof o === "string" ? esc(o) : o);
+function loopsOf(part) {
+  const pts = part.outline, minY = Math.min(...pts.map(p => p[1]));
+  if (minY < 0.02) return [pts.concat(pts.slice().reverse().map(([x, y]) => [x, -y]))];
+  return [pts, pts.map(([x, y]) => [x, -y])];
+}
+function halfWidthAt(wf, x) {
+  /* widest point of the hull outline at position x (fraction of half-width) */
+  let best = 0;
+  wf.parts.forEach(p => loopsOf(p).forEach(l => l.forEach((a, i) => {
+    const b = l[(i + 1) % l.length];
+    if ((a[0] - x) * (b[0] - x) <= 0 && a[0] !== b[0]) {
+      const t = (x - a[0]) / (b[0] - a[0]); best = Math.max(best, Math.abs(a[1] + t * (b[1] - a[1])));
+    } else if (a[0] === x) best = Math.max(best, Math.abs(a[1]));
+  })));
+  return best;
+}
+function snapInside(wf, it) {
+  /* positions come from part names, so they are rough: keep each icon on the hull */
+  const xs = wf.parts.flatMap(p => p.outline.map(q => q[0]));
+  it.x = Math.max(Math.min(...xs) + 0.03, Math.min(Math.max(...xs) - 0.03, it.x));
+  const w = halfWidthAt(wf, it.x) * 0.85;
+  if (Math.abs(it.y) > w) it.y = Math.sign(it.y) * w;
+  return it;
+}
+function itemsOf(wf, ship) {
+  const out = [], add = (kind, e) => {
+    if (e == null || e.x == null || e.y == null) return;
+    const x = Math.max(-1.05, Math.min(1.05, +e.x)), y = Math.max(-1.05, Math.min(1.05, +e.y));
+    out.push({ kind, x, y });
+    if (e.mirror && Math.abs(y) > 0.01) out.push({ kind, x, y: -y });
+  };
+  if (ship) {
+    (ship.weapons || []).forEach(e => add(e.type === "gun" ? "gun" : "missile", e));
+    (ship.turrets || []).forEach(e => add(e.kind === "pdc" ? "pdc" : "turret", e));
+    (ship.utility || []).forEach(e => add("utility", e));
+    (ship.vtol || []).forEach(e => add("vtol", e));
+    Object.values(ship.access || {}).forEach(list => (list || []).forEach(e => add("access", e)));
+    const lg = ship.landing_gear || {};
+    const legs = (lg.layout !== "template" && lg.legs && lg.legs.length) ? lg.legs : null;
+    // DB-1 (0.4.10): layout "none" = no gear legs and no landing system in the port data
+    if (lg.layout !== "none") (legs || wf.gear.map(([x, y]) => ({ x, y, mirror: true }))).forEach(e => add("gear", e));
+  } else {
+    wf.gear.forEach(([x, y]) => add("gear", { x, y, mirror: true }));
+  }
+  return out.map(it => (it.kind === "gear" || ship && ship.placement_locked) ? it : snapInside(wf, it));
+}
+// DB-3 (0.4.10): "Carrack (BIS2950)" when records share a display name; same rule as scmfd/ships.py variant_labels
+function shipLabel(s, list) {
+  if (!s) return "";
+  if (typeof s.variant === "string" && s.variant.trim()) return `${s.name} (${s.variant.trim()})`;
+  const key = r => String(r.class_name || r.telemetry_key || "");
+  const grp = (list || []).filter(r => r && typeof r.name === "string" && r.name.trim().toLowerCase() === String(s.name || "").trim().toLowerCase());
+  if (grp.length < 2) return String(s.name || "");
+  const toks = grp.map(r => key(r).split("_"));
+  let n = 0;
+  while (toks.every(t => t.length > n) && new Set(toks.map(t => t[n].toLowerCase())).size === 1) n++;
+  let labels = toks.map(t => t.slice(n).join(" "));
+  if (new Set(labels).size < labels.length) labels = grp.map((r, i) => key(r) || "#" + (i + 1));
+  const lab = labels[grp.indexOf(s)];
+  return lab ? `${s.name} (${lab})` : String(s.name || "");
+}
+function renderSVG(wf, ship, st, view, states) {
+  st = safeStyle(st);
+  const W = view.width, H = view.height;
+  const aspect = ship && ship.length_m && ship.width_m ? ship.width_m / ship.length_m : wf.aspect;
+  const top = view.mode === "top";
+  const yaw = top ? 0 : view.yaw * Math.PI / 180, pitch = top ? Math.PI / 2 : view.pitch * Math.PI / 180;
+  const proj = ([x, y, z]) => {
+    const Y = y * aspect, a = x * Math.cos(yaw) - Y * Math.sin(yaw), b = x * Math.sin(yaw) + Y * Math.cos(yaw);
+    return [b, -(a * Math.sin(pitch) + z * Math.cos(pitch))];
+  };
+  const hull = [], detail = [], fills = [];
+  wf.parts.forEach(p => loopsOf(p).forEach(loop => {
+    const t = loop.map(([x, y]) => [x, y, p.z_top]), b = loop.map(([x, y]) => [x, y, p.z_bottom]);
+    hull.push(t); fills.push(t);
+    if (!top) { detail.push(b); loop.forEach((_, i) => detail.push([t[i], b[i]])); }
+  }));
+  (wf.details || []).forEach(line => {
+    detail.push(line);
+    if (line.some(p => Math.abs(p[1]) > 0.01)) detail.push(line.map(([x, y, z]) => [x, -y, z]));
+  });
+  const zTop = wf.parts[0].z_top, zBot = wf.parts[0].z_bottom;
+  const show = st.show || {};
+  const icons = itemsOf(wf, ship).filter(i =>
+    (i.kind === "gear" ? show.gear && states.gear !== "up" :
+     i.kind === "gun" || i.kind === "missile" ? show.weapons :
+     i.kind === "turret" || i.kind === "pdc" ? show.turrets :
+     i.kind === "utility" ? show.utility : i.kind === "vtol" ? show.vtol : show.access))
+    .map(i => ({ ...i, p: proj([i.x, i.y, i.kind === "gear" ? zBot : zTop]) }));
+  const pts = hull.flat().map(proj).concat(icons.map(i => i.p));
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys);
+  const m = st.margin, S = st.icon_size * Math.min(W, H);
+  const k = Math.min((W * (1 - 2 * m) - S) / (Mx - mx || 1), (H * (1 - 2 * m) - S) / (My - my || 1));
+  const cx = (mx + Mx) / 2, cy = (my + My) / 2;
+  const sx = p => (W / 2 + (p[0] - cx) * k), sy = p => (H / 2 + (p[1] - cy) * k);
+  const f = v => { const p = proj(v); return sx(p).toFixed(1) + "," + sy(p).toFixed(1); };
+  const lw = st.line_width * Math.min(W, H) / 720, dw = Math.max(0.4, lw * st.detail_width_ratio);
+  const C = st.icon_colors, wc = { off: C.off, armed: C.armed, firing: C.firing }[states.weapon];
+  const gc = states.gear === "moving" ? C.gear_moving : C.gear_down, vc = states.vtol === "on" ? C.vtol_on : C.off;
+  const o = st.icon_outline, ow = Math.max(1, S * 0.06);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  s += `<rect width="${W}" height="${H}" fill="${st.background}" fill-opacity="${st.background_opacity}"/>`;
+  s += `<g fill="${st.fill_color}" fill-opacity="${st.fill_opacity}" stroke="none">` + fills.map(l => `<polygon points="${l.map(f).join(" ")}"/>`).join("") + `</g>`;
+  if (dw > 0 && st.detail_width_ratio > 0)
+    s += `<g fill="none" stroke="${st.line_color}" stroke-opacity="${st.detail_opacity * st.line_opacity}" stroke-width="${dw.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round">` +
+      detail.map(l => `<polyline points="${l.map(f).join(" ")}"/>`).join("") + `</g>`;
+  s += `<g fill="none" stroke="${st.line_color}" stroke-opacity="${st.line_opacity}" stroke-width="${lw.toFixed(2)}" stroke-linejoin="round">` +
+    hull.map(l => `<polygon points="${l.map(f).join(" ")}"/>`).join("") + `</g>`;
+  const r = S / 2;
+  icons.forEach(({ kind, p }) => {
+    const x = sx(p), y = sy(p);
+    if (kind === "gun") s += `<path d="M${x},${y - r}L${x + r * .8},${y + r * .7}L${x - r * .8},${y + r * .7}Z" fill="${wc}" stroke="${o}" stroke-width="${ow}"/>`;
+    else if (kind === "missile") s += `<rect x="${x - r * .32}" y="${y - r * .9}" width="${r * .64}" height="${r * 1.8}" rx="${r * .32}" fill="${wc}" stroke="${o}" stroke-width="${ow}"/>`;
+    else if (kind === "turret") s += `<circle cx="${x}" cy="${y}" r="${r * .7}" fill="${wc}" stroke="${o}" stroke-width="${ow}"/><path d="M${x - r * .25},${y}V${y - r * 1.3}M${x + r * .25},${y}V${y - r * 1.3}" stroke="${wc}" stroke-width="${S * .14}" stroke-linecap="round"/>`;
+    else if (kind === "pdc") s += `<circle cx="${x}" cy="${y}" r="${r * .4}" fill="${wc}" stroke="${o}" stroke-width="${ow}"/>`;
+    else if (kind === "utility") s += `<path d="M${x},${y - r * .8}L${x + r * .8},${y}L${x},${y + r * .8}L${x - r * .8},${y}Z" fill="${C.utility}" stroke="${o}" stroke-width="${ow}"/>`;
+    else if (kind === "vtol") s += `<circle cx="${x}" cy="${y}" r="${r * .85}" fill="none" stroke="${vc}" stroke-width="${S * .13}"/><path d="M${x - r * .5},${y}H${x + r * .5}M${x},${y - r * .5}V${y + r * .5}" stroke="${vc}" stroke-width="${S * .11}"/>`;
+    else if (kind === "gear") s += `<rect x="${x - r * .7}" y="${y - r * .7}" width="${r * 1.4}" height="${r * 1.4}" rx="${r * .3}" fill="${gc}"/><path d="M${x - r * .38},${y - r * .18}L${x},${y + r * .28}L${x + r * .38},${y - r * .18}" fill="none" stroke="${o}" stroke-width="${S * .12}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    else if (kind === "access") s += `<rect x="${x - r * .45}" y="${y - r * .45}" width="${r * .9}" height="${r * .9}" fill="none" stroke="${C.access}" stroke-width="${S * .09}"/>`;
+  });
+  if (view.grid) { const g = Math.min(W, H) * 0.02; s += `<path d="M${W / 3},0V${H}M${2 * W / 3},0V${H}M0,${H / 3}H${W}M0,${2 * H / 3}H${W}" stroke="#ffffff" stroke-opacity=".9" stroke-width="${g}"/>`; }
+  return s + `</svg>`;
+}
+
+
+/* ------------------------------------------------------------------ configurator page */
+const DEFAULT_STYLE = WF_DATA.default_style;
+const $ = id => document.getElementById(id), clone = o => JSON.parse(JSON.stringify(o));
+const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+function merge(a, b) { const o = clone(a || {}); if (!b) return o; for (const k in b) o[k] = isObj(b[k]) && isObj(o[k]) ? merge(o[k], b[k]) : clone(b[k]); return o; }
+function diff(a, base) { const o = {}; for (const k in a) { if (JSON.stringify(a[k]) === JSON.stringify(base[k])) continue;
+  if (isObj(a[k]) && isObj(base[k])) { const d = diff(a[k], base[k]); if (d) o[k] = d; } else o[k] = clone(a[k]); } return Object.keys(o).length ? o : undefined; }
+/* Saved in the ship database under "mfd": styles and effects. Item names are the MFD's telemetry items
+   (sc_mfd.py fields lists them). The deck layout itself lives in the MFD's own mfd.json (sc_mfd.py edit). */
+function defaultEffects() { return {
+  shields: { enabled: true, color: "#2E8BC0", hit_color: "#FF5A4F", idle_opacity: 0.35, width: 0.035, radius: 0.47, decay_ms: 900,
+    hit_item: "shield_hit", bearing_item: "ev7.id42", strength_item: "ev4.id53",
+    bearings: { front: 0.6, right: 2.3, rear: 3.14, left: -2.75 } },
+  alarms: [
+    { name: "hit", label: "SHIELD HIT", color: "#FF5A4F", flash_hz: 3, item: "shield_hit", hold_ms: 700, enabled: true },
+    { name: "hull", label: "HULL HIT", color: "#FF2D2D", flash_hz: 4, item: "hull_damage", rise: true, hold_ms: 1500, enabled: true },
+    { name: "collision", label: "COLLISION", color: "#FFB000", flash_hz: 5, item: "g_load", min: 30, hold_ms: 1500, enabled: true, note: "30 G: recorded impacts 90-378 G, refuel couplings 12-17 G" },
+    { name: "fire", label: "FIRE", color: "#FF7A00", flash_hz: 2, item: "", hold_ms: 1500, enabled: false, note: "no fire telemetry found yet" } ] }; }
+function defaultMfd() { return { schema_version: 2, default_style: clone(DEFAULT_STYLE), wireframe_styles: {}, effects: defaultEffects() }; }
+/* settings of earlier versions of this page: deck layout keys dropped, alarms object -> list */
+function normalize(m) { m = merge(defaultMfd(), m || {}); ["layouts", "categories", "functions", "wireframes"].forEach(k => delete m[k]);
+  const fx = m.effects; if (!Array.isArray(fx.alarms)) fx.alarms = defaultEffects().alarms;
+  ["sources", "fallback_source", "note"].forEach(k => delete fx.shields[k]); return m; }
+/* the deck preview only (the MFD's default "Deck 3x5 ship" layout); not saved */
+const PREVIEW = { left: ["flight", "combat"], left_tray: ["foot", "data"], right: ["gear", "vtol"], right_tray: ["engines", "boost", "decoupled", "speed", "g_load", "atmosphere"],
+  categories: { flight: { label: "FLIGHT", icon: "ship" }, combat: { label: "COMBAT", icon: "combat" }, foot: { label: "FOOT", icon: "nav" }, data: { label: "DATA", icon: "comms" } },
+  functions: { gear: { label: "GEAR", icon: "gear" }, vtol: { label: "VTOL", icon: "vtol" }, engines: { label: "ENG", icon: "engines" }, boost: { label: "BOOST", icon: "power" },
+    decoupled: { label: "DCPL", icon: "nav" }, speed: { label: "SPD", icon: "ship" }, g_load: { label: "G", icon: "engines" }, atmosphere: { label: "ATMO", icon: "nav" } } };
+let MFD = defaultMfd();
+try { const s = localStorage.getItem("scmfd_cfg"); if (s) MFD = normalize(JSON.parse(s)); } catch (e) {}
+if (DB && DB.mfd) MFD = normalize(DB.mfd);
+const wfIds = Object.keys(WF_DATA.wireframes);
+let currentWf = "salvage_capital", currentShip = null, style = clone(MFD.default_style), dirty = false;
+const P = { gear: "down", weapon: "armed", vtol: "on", tray: null, cat: "flight", shield: { front: 0, rear: 0, left: 0, right: 0 }, alarm: null };
+const ships = () => (DB && DB.ships) ? DB.ships.filter(s => s.wireframe && WF_DATA.wireframes[s.wireframe]) : [];
+const baseFor = level => level === "default" ? {} : level === "wireframe" ? MFD.default_style : merge(MFD.default_style, MFD.wireframe_styles[currentWf]);
+function loadStyle() { style = merge(merge(MFD.default_style, MFD.wireframe_styles[currentWf]), currentShip && currentShip.style); dirty = false; }
+function say(t) { $("status").textContent = t; }
+
+/* ---- effects overlay: shield quadrants and alarms (drawn over the ship canvas) */
+function overlaySVG(W, H) {
+  const fx = safeStyle(MFD.effects), m = Math.min(W, H); let s = "";
+  if (fx.shields.enabled) { const sh = fx.shields, rx = W * sh.radius, ry = H * sh.radius, q = { front: -90, right: 0, rear: 90, left: 180 };
+    for (const k in q) { const pts = []; for (let a = q[k] - 40; a <= q[k] + 40; a += 5) pts.push((W / 2 + rx * Math.cos(a * Math.PI / 180)).toFixed(1) + "," + (H / 2 + ry * Math.sin(a * Math.PI / 180)).toFixed(1));
+      const hit = P.shield[k] > 0; s += `<polyline points="${pts.join(" ")}" fill="none" stroke="${hit ? sh.hit_color : sh.color}" stroke-opacity="${hit ? 1 : sh.idle_opacity}" stroke-width="${(m * sh.width * (hit ? 1.8 : 1)).toFixed(1)}" stroke-linecap="round"/>`; } }
+  const al = P.alarm && fx.alarms.find(a => a.name === P.alarm);
+  if (al && al.enabled) { const d = (1 / al.flash_hz).toFixed(3), b = m * 0.035;
+    s += `<g><animate attributeName="opacity" values="1;0.1;1" dur="${d}s" repeatCount="indefinite"/><rect x="${b / 2}" y="${b / 2}" width="${W - b}" height="${H - b}" fill="none" stroke="${esc(al.color)}" stroke-width="${b}"/>` +
+      `<rect x="${W / 2 - m * .22}" y="${H - m * .13}" width="${m * .44}" height="${m * .09}" rx="${m * .02}" fill="${esc(al.color)}"/><text x="${W / 2}" y="${H - m * .065}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="${m * .06}" fill="#06131A">${esc(al.label)}</text></g>`; }
+  return s;
+}
+const viewOf = (w, h) => ({ mode: style.view.mode, yaw: style.view.yaw, pitch: style.view.pitch, width: w, height: h });
+const statesNow = () => ({ gear: P.gear, weapon: P.weapon, vtol: P.vtol });
+function shipSVG(w, h, st) { st = st || style; const sh = MFD.effects.shields;
+  if (sh.enabled) st = merge(st, { margin: Math.max(st.margin, 0.5 - sh.radius + sh.width * 1.5 + 0.04) });   /* keep the ship inside the shield arcs */
+  return renderSVG(WF_DATA.wireframes[currentWf], currentShip, st, viewOf(w, h), statesNow()).replace(/<\/svg>$/, overlaySVG(w, h) + "</svg>"); }
+
+/* ---- 5x3 deck */
+const ICON = {
+ ship:'<path d="M0,-26L12,10L4,6L0,22L-4,6L-12,10Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+ combat:'<path d="M-20,20L14,-14M8,-20L20,-8M-14,8L-8,14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="-16" r="4" fill="currentColor"/>',
+ power:'<path d="M4,-24L-12,4H0L-4,24L12,-4H0Z" fill="currentColor"/>',
+ salvage:'<path d="M-18,-6L0,-22L18,-6M-12,0V18H12V0" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+ nav:'<circle r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M0,-14L6,6L0,2L-6,6Z" fill="currentColor"/>',
+ comms:'<path d="M-16,-4A20,20 0 0 1 16,-4M-9,4A10,10 0 0 1 9,4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cy="14" r="4" fill="currentColor"/>',
+ more:'<path d="M-14,-6L0,8L14,-6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+ close:'<path d="M-12,-12L12,12M12,-12L-12,12" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+ gear:'<rect x="-20" y="-20" width="40" height="40" rx="9" fill="currentColor"/><path d="M-10,-4L0,8L10,-4" fill="none" stroke="#06131A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+ vtol:'<circle r="19" fill="none" stroke="currentColor" stroke-width="5"/><path d="M-11,0H11M0,-11V11" stroke="currentColor" stroke-width="4"/>',
+ shields:'<path d="M0,-22L18,-14V2C18,12 0,22 0,22C0,22 -18,12 -18,2V-14Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+ engines:'<circle r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle r="6" fill="currentColor"/><path d="M0,-18V-10M0,10V18M-18,0H-10M10,0H18" stroke="currentColor" stroke-width="4"/>' };
+function fnState(id) { const C = style.icon_colors, hasVtol = !currentShip || (currentShip.vtol || []).length;
+  return ({ gear: () => P.gear === "down" ? { sub: "DOWN", color: C.gear_down, on: 1 } : P.gear === "moving" ? { sub: "MOVING", color: C.gear_moving, on: 1 } : { sub: "UP", color: C.off },
+    vtol: () => !hasVtol ? { sub: "N/A", color: C.off } : P.vtol === "on" ? { sub: "ON", color: C.vtol_on, on: 1 } : { sub: "OFF", color: C.off },
+    engines: () => ({ sub: "ON", color: C.gear_down, on: 1 }), boost: () => ({ sub: "OFF", color: C.off }),
+    decoupled: () => ({ sub: "COUPLED", color: C.off }),
+    atmosphere: () => ({ sub: "SPACE", color: C.off }), speed: () => ({ sub: "212 M/S", color: "#9FB7C4" }), g_load: () => ({ sub: "1.0 G", color: "#9FB7C4" })
+  }[id] || (() => ({ sub: "", color: "#9FB7C4" })))(); }
+function deckHTML() { const K = 124, L = PREVIEW;
+  const inner = shipSVG(3 * K, 3 * K, merge(style, { line_width: style.line_width * 1.5 })).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  const grid = Array.from({ length: 3 }, () => Array(5).fill(null));
+  const cat = id => { const c = PREVIEW.categories[id]; return c && { icon: c.icon, label: c.label, color: id === P.cat ? style.line_color : "#9FB7C4", on: id === P.cat, act: "cat:" + id }; };
+  const fn = id => { const f = PREVIEW.functions[id]; return f && Object.assign({ icon: f.icon, label: f.label, act: "fn:" + id }, fnState(id)); };
+  L.left.forEach((id, r) => grid[r][0] = cat(id)); L.right.forEach((id, r) => grid[r][4] = fn(id));
+  grid[2][0] = { icon: P.tray === "left" ? "close" : "more", label: P.tray === "left" ? "CLOSE" : "MORE", color: "#E5E7EB", on: P.tray === "left", act: "tray:left" };
+  grid[2][4] = { icon: P.tray === "right" ? "close" : "more", label: P.tray === "right" ? "CLOSE" : "MORE", color: "#E5E7EB", on: P.tray === "right", act: "tray:right" };
+  if (P.tray === "left") L.left_tray.slice(0, 4).forEach((id, i) => { if (id) grid[2][1 + i] = cat(id); });
+  if (P.tray === "right") { const slots = [[2, 3], [2, 2], [2, 1], [1, 3], [1, 2], [1, 1]]; L.right_tray.slice(0, 6).forEach((id, i) => { if (id) grid[slots[i][0]][slots[i][1]] = fn(id); }); }
+  let h = `<div class="deck">`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) { const b = grid[r][c], mid = c >= 1 && c <= 3;
+    let s = `<svg viewBox="0 0 ${K} ${K}" width="${K}" height="${K}" data-act="${b ? esc(b.act) : ""}" style="border-radius:13px;display:block;${b ? "cursor:pointer" : ""}"><rect width="${K}" height="${K}" fill="${esc(style.background)}"/>`;
+    if (mid) s += `<g opacity="${b ? 0.35 : 1}"><svg width="${K}" height="${K}" viewBox="${(c - 1) * K} ${r * K} ${K} ${K}">${inner}</svg></g>`;
+    if (b) { s += `<rect x="5" y="5" width="${K - 10}" height="${K - 10}" rx="11" fill="${esc(style.background)}" fill-opacity="${mid ? 0.72 : 1}" stroke="${esc(b.color)}" stroke-width="${b.on ? 4 : 2}" stroke-opacity="${b.on ? 1 : 0.6}"/>` +
+        `<g transform="translate(${K / 2},${K / 2 - 12}) scale(.8)" style="color:${esc(b.color)}">${ICON[b.icon] || ICON.ship}</g>` +
+        `<text x="${K / 2}" y="${K - 24}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="${esc(b.color)}">${esc(b.label)}</text>` +
+        (b.sub ? `<text x="${K / 2}" y="${K - 10}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="${esc(b.color)}" letter-spacing="1">${esc(b.sub)}</text>` : ""); }
+    h += s + `</svg>`; }
+  return h + `</div>`;
+}
+
+/* ---- drawing */
+function draw() {
+  $("stage").innerHTML = $("preview").value === "deck" ? deckHTML() : shipSVG(1280, 720);
+  const s = currentShip, wf = WF_DATA.wireframes[currentWf];
+  const lv = [MFD.wireframe_styles[currentWf] ? "wireframe override" : null, s && s.style ? "ship override" : null].filter(Boolean).join(" + ") || "default style";
+  $("who").textContent = (s ? `${s.name} (${s.class_name || s.telemetry_key || "no class name"}) · ` : "") + `${wf.name} · using ${lv}` + (dirty ? " · unsaved style changes" : "");
+  try { localStorage.setItem("scmfd_cfg", JSON.stringify(MFD)); } catch (e) {}
+}
+function drawGallery() { $("gallery").innerHTML = wfIds.map(id => { const wf = WF_DATA.wireframes[id], n = ships().filter(s => s.wireframe === id).length, st = merge(MFD.default_style, MFD.wireframe_styles[id]);
+  return `<div class="card${id === currentWf ? " sel" : ""}" data-wf="${esc(id)}">${renderSVG(wf, null, st, { mode: "top", width: 320, height: 240 }, statesNow())}<div>${esc(wf.name)}${MFD.wireframe_styles[id] ? " ●" : ""}</div><small>${n ? n + " ships" : esc(wf.example_ships)}</small></div>`; }).join(""); }
+
+/* ---- selectors */
+function fillSelectors() {
+  $("wfSel").innerHTML = wfIds.map(id => `<option value="${esc(id)}">${esc(WF_DATA.wireframes[id].name)}</option>`).join(""); $("wfSel").value = currentWf;
+  const groups = {}; ships().forEach((s, i) => (groups[s.wireframe] = groups[s.wireframe] || []).push([i, s]));
+  let h = `<option value="">(no ship: wireframe only)</option>`;
+  wfIds.forEach(id => { if (groups[id]) h += `<optgroup label="${esc(WF_DATA.wireframes[id].name)}">` + groups[id].sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([i, s]) => `<option value="${i}">${esc(shipLabel(s, ships()))}${s.style ? " ●" : ""}</option>`).join("") + `</optgroup>`; });
+  $("shipSel").innerHTML = h; if (currentShip) $("shipSel").value = ships().indexOf(currentShip);
+  $("sub").textContent = `${wfIds.length} wireframes · ${ships().length} ships in database`;
+}
+function select(wf, ship) { currentWf = wf; currentShip = ship; loadStyle(); fillSelectors(); syncStyle(); draw(); drawGallery(); }
+$("wfSel").onchange = () => select($("wfSel").value, null);
+$("shipSel").onchange = () => { const i = $("shipSel").value; const s = i === "" ? null : ships()[+i]; select(s ? s.wireframe : currentWf, s); };
+$("gallery").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) select(c.dataset.wf, null); });
+$("preview").onchange = draw;
+
+/* ---- style panel */
+const NUM = [["line_width", "Line width", .5, 14, .5], ["line_opacity", "Line opacity", 0, 1, .05], ["detail_width_ratio", "Detail weight", 0, 1, .05], ["detail_opacity", "Detail opacity", 0, 1, .05],
+  ["fill_opacity", "Fill opacity", 0, 1, .05], ["background_opacity", "Background opacity", 0, 1, .05], ["icon_size", "Icon size", .03, .16, .005], ["margin", "Margin", 0, .25, .01]];
+const COL = [["line_color", "Line colour"], ["fill_color", "Fill colour"], ["background", "Background"], ["icon_outline", "Icon outline"]];
+const SHOWS = ["gear", "weapons", "turrets", "utility", "vtol", "access"];
+$("styleCtl").innerHTML = `<label>Model view <select data-v="mode"><option value="top">2D top-down</option><option value="25d">2.5D</option></select></label>` +
+  `<label>Yaw <input type="range" data-v="yaw" min="-180" max="180" step="1"><span class="v"></span></label><label>Pitch <input type="range" data-v="pitch" min="0" max="90" step="1"><span class="v"></span></label>` +
+  COL.map(([k, l]) => `<label>${l} <input type="color" data-s="${k}"></label>`).join("") + NUM.map(([k, l, a, b, c]) => `<label>${l} <input type="range" data-s="${k}" min="${a}" max="${b}" step="${c}"><span class="v"></span></label>`).join("") +
+  `<h2>Icon colours</h2>` + Object.keys(DEFAULT_STYLE.icon_colors).map(k => `<label>${k.replace(/_/g, " ")} <input type="color" data-ic="${k}"></label>`).join("") +
+  `<h2>Show items</h2><div class="toggles">` + SHOWS.map(k => `<label><input type="checkbox" data-show="${k}"> ${k}</label>`).join("") + `</div>`;
+function syncStyle() { document.querySelectorAll("#styleCtl [data-s]").forEach(el => { el.value = style[el.dataset.s]; const v = el.parentElement.querySelector(".v"); if (v) v.textContent = (+style[el.dataset.s]).toFixed(el.dataset.s === "icon_size" ? 3 : 2); });
+  document.querySelectorAll("#styleCtl [data-v]").forEach(el => { el.value = style.view[el.dataset.v]; const v = el.parentElement.querySelector(".v"); if (v) v.textContent = style.view[el.dataset.v] + "°"; });
+  document.querySelectorAll("#styleCtl [data-ic]").forEach(el => el.value = style.icon_colors[el.dataset.ic]);
+  document.querySelectorAll("#styleCtl [data-show]").forEach(el => el.checked = !!style.show[el.dataset.show]); }
+$("styleCtl").addEventListener("input", e => { const el = e.target, d = el.dataset;
+  if (d.s) style[d.s] = el.type === "color" ? el.value : +el.value; else if (d.v) style.view[d.v] = d.v === "mode" ? el.value : +el.value;
+  else if (d.ic) style.icon_colors[d.ic] = el.value; else if (d.show) style.show[d.show] = el.checked; else return;
+  dirty = true; syncStyle(); draw(); });
+function saveLevel(level) {
+  if (level === "ship" && !currentShip) return say("Pick a ship first to save a per-ship style.");
+  if (level === "default") MFD.default_style = clone(style);
+  else { const d = diff(style, baseFor(level)); if (level === "wireframe") { if (d) MFD.wireframe_styles[currentWf] = d; else delete MFD.wireframe_styles[currentWf]; } else { if (d) currentShip.style = d; else delete currentShip.style; } }
+  dirty = false; fillSelectors(); draw(); drawGallery();
+  say({ default: "Saved as the default style for all ships.", wireframe: `Saved for every ${WF_DATA.wireframes[currentWf].name} ship.`, ship: currentShip ? `Saved for ${shipLabel(currentShip, ships())} only.` : "" }[level] + " Remember to save the database.");
+}
+function clearLevel(level) { if (level === "wireframe") delete MFD.wireframe_styles[currentWf]; else if (currentShip) delete currentShip.style; loadStyle(); fillSelectors(); syncStyle(); draw(); drawGallery(); say("Override cleared."); }
+$("saveDefault").onclick = () => saveLevel("default"); $("saveWf").onclick = () => saveLevel("wireframe"); $("saveShip").onclick = () => saveLevel("ship");
+$("clearWf").onclick = () => clearLevel("wireframe"); $("clearShip").onclick = () => clearLevel("ship");
+$("resetStyle").onclick = () => { style = clone(DEFAULT_STYLE); dirty = true; syncStyle(); draw(); };
+
+/* ---- deck panel: the layout is the MFD's (mfd.json); this page only previews it */
+function drawLayout() { $("layoutCtl").innerHTML = `<h2 style="margin-top:0">Deck layout</h2><p style="font-size:13px">The preview shows the MFD's default <b>Deck 3x5 ship</b> layout: categories on the left (MORE opens up to 4 more along the bottom), functions on the right (MORE opens up to 6 over the ship). Click the keys to try it.</p>
+  <p style="font-size:13px">To change which categories and functions sit where, use the MFD configurator on the PC (<code>sc_mfd.py edit</code>): <b>Buttons</b> tab, layout <b>Deck 3x5 ship</b>, <b>Edit: left tray / right tray</b>. Buttons there are limited to telemetry items the bridge sends (<code>sc_mfd.py fields</code>).</p>
+  <p style="font-size:13px">This page saves line, colour and background styles per ship / wireframe, and the shield and alarm effects, into the ship database.</p>`; }
+$("stage").addEventListener("click", e => { const k = e.target.closest("[data-act]"); if (!k || !k.dataset.act) return; const [t, id] = k.dataset.act.split(":");
+  if (t === "tray") P.tray = P.tray === id ? null : id; else if (t === "cat") { P.cat = id; P.tray = null; }
+  else if (id === "gear") P.gear = { down: "up", up: "moving", moving: "down" }[P.gear]; else if (id === "vtol") P.vtol = P.vtol === "on" ? "off" : "on";
+  syncStates(); draw(); });
+
+/* ---- effects panel */
+const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split("."), l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
+function drawEffects() { const row = (l, p, type, extra = "") => `<label>${l} <input type="${type}" data-p="${p}" ${extra}>${type === "range" ? '<span class="v"></span>' : ""}</label>`;
+  let h = `<h2>Shield arcs (side of the hit)</h2><div class="toggles">${row("Show shield arcs", "effects.shields.enabled", "checkbox")}</div>` + row("Idle colour", "effects.shields.color", "color") + row("Hit colour", "effects.shields.hit_color", "color") +
+    row("Idle opacity", "effects.shields.idle_opacity", "range", 'min="0" max="1" step="0.05"') + row("Thickness", "effects.shields.width", "range", 'min="0.005" max="0.06" step="0.005"') +
+    row("Distance", "effects.shields.radius", "range", 'min="0.3" max="0.5" step="0.01"') + row("Fade (ms)", "effects.shields.decay_ms", "number", 'min="100" max="5000" step="100" style="width:80px"') +
+    row("Hit item", "effects.shields.hit_item", "text", 'size="12"') + row("Direction item (rad)", "effects.shields.bearing_item", "text", 'size="12"') + row("Strength item", "effects.shields.strength_item", "text", 'size="12"') +
+    `<small>The side is the nearest of these bearings (radians, observed in tests; the exact convention is still to be confirmed):</small>` +
+    ["front", "right", "rear", "left"].map(q => row(q[0].toUpperCase() + q.slice(1), "effects.shields.bearings." + q, "number", 'step="0.01" style="width:80px"')).join("");
+  MFD.effects.alarms.forEach((a, i) => { const k = `effects.alarms.${i}`;
+    h += `<h2>Alarm: ${esc(a.name)}</h2><div class="toggles">${row("Enabled", k + ".enabled", "checkbox")}</div>` + row("Label", k + ".label", "text", 'size="10"') +
+      row("Colour", k + ".color", "color") + row("Flashes per second", k + ".flash_hz", "range", 'min="1" max="10" step="1"') + row("Item", k + ".item", "text", 'placeholder="no telemetry yet" size="12"') +
+      `<label>Trigger <select data-trig="${i}"><option value="post">a post (pulse item)</option><option value="rise">value goes up</option><option value="min">value at or above</option></select></label>` +
+      row("Above (for 'at or above')", k + ".min", "number", 'step="0.1" style="width:80px"') + row("Hold (ms)", k + ".hold_ms", "number", 'min="100" max="10000" step="100" style="width:80px"') +
+      (a.note ? `<small>${esc(a.note)}</small>` : ""); });
+  $("fxCtl").innerHTML = h;
+  document.querySelectorAll("#fxCtl [data-p]").forEach(el => { const v = getP(MFD, el.dataset.p); if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; const s = el.parentElement.querySelector(".v"); if (s) s.textContent = v; });
+  document.querySelectorAll("#fxCtl [data-trig]").forEach(el => { const a = MFD.effects.alarms[+el.dataset.trig]; el.value = a.rise ? "rise" : a.min != null ? "min" : "post"; });
+}
+$("fxCtl").addEventListener("input", e => { const el = e.target;
+  if (el.dataset.trig != null) { const a = MFD.effects.alarms[+el.dataset.trig]; delete a.rise; if (el.value === "rise") { a.rise = true; delete a.min; } else if (el.value === "min") a.min = a.min == null ? 1 : a.min; else delete a.min; drawEffects(); return; }
+  if (!el.dataset.p) return;
+  let v = el.type === "checkbox" ? el.checked : el.type === "range" || el.type === "number" ? (el.value === "" ? null : +el.value) : el.value.trim();
+  if (v === null && /\.min$/.test(el.dataset.p)) { const ks = el.dataset.p.split("."); delete MFD.effects.alarms[+ks[2]].min; } else setP(MFD, el.dataset.p, v);
+  const s = el.parentElement.querySelector(".v"); if (s) s.textContent = el.value; draw(); });
+
+/* ---- preview states and tests */
+function syncStates() { $("gearState").value = P.gear; $("weaponState").value = P.weapon; $("vtolState").value = P.vtol; }
+["gearState", "weaponState", "vtolState"].forEach(id => $(id).onchange = () => { P.gear = $("gearState").value; P.weapon = $("weaponState").value; P.vtol = $("vtolState").value; draw(); });
+document.querySelectorAll("[data-hit]").forEach(b => b.onclick = () => { const q = b.dataset.hit, qs = q === "all" ? ["front", "rear", "left", "right"] : [q];
+  qs.forEach(k => { P.shield[k] = 1; }); draw(); setTimeout(() => { qs.forEach(k => P.shield[k] = 0); draw(); }, MFD.effects.shields.decay_ms); });
+document.querySelectorAll("[data-alarm]").forEach(b => b.onclick = () => { P.alarm = P.alarm === b.dataset.alarm ? null : b.dataset.alarm; draw(); });
+
+/* ---- tabs */
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".tabp").forEach(p => p.hidden = p.id !== "tab-" + b.dataset.tab); });
+
+/* ---- database */
+function buildDb() { const d = DB || { schema_version: 3, ships: [] }; d.mfd = normalize(MFD); d.mfd.saved_at = new Date().toISOString(); if ($("embedWf").checked) d.mfd.wireframes = WF_DATA.wireframes; return d; }
+$("dbFile").onchange = async e => { const file = e.target.files[0]; if (!file) return;
+  try { const d = JSON.parse(await file.text()); if (!Array.isArray(d.ships)) throw new Error("no ships list in it");
+    DB = d; if (d.mfd) MFD = normalize(d.mfd); currentShip = null; loadStyle(); fillSelectors(); syncStyle(); drawLayout(); drawEffects(); draw(); drawGallery();
+    say(`Loaded ${file.name}: ${ships().length} ships with a wireframe` + (d.mfd ? ", with saved MFD settings." : ". No MFD settings in it yet, so defaults are used.")); }
+  catch (err) { say("Couldn't read that file: " + err.message); } };
+$("dlDb").onclick = () => { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(buildDb(), null, 1)], { type: "application/json" })); a.download = "sc_mfd_shipdb.json"; document.body.appendChild(a); a.click(); a.remove();
+  say("Database download started. If no file appears (downloads are blocked on the claude.ai page), use Copy database JSON, or open this page as a local file."); } catch (e) { say("Download failed: " + e.message); } };
+$("cpDb").onclick = async () => { const t = JSON.stringify(buildDb(), null, 1); try { await navigator.clipboard.writeText(t); say(`Database JSON copied (${Math.round(t.length / 1024)} KB). Paste it into sc_mfd_shipdb.json.`); } catch (e) { $("box").value = t; say("Clipboard blocked: the JSON is in the box, select all and copy."); } };
+$("cpMfd").onclick = async () => { const t = JSON.stringify(MFD, null, 1); try { await navigator.clipboard.writeText(t); say("MFD settings copied."); } catch (e) { $("box").value = t; say("Clipboard blocked: the settings are in the box."); } };
+$("applyMfd").onclick = () => { try { const o = JSON.parse($("box").value); MFD = normalize(o.mfd || o); loadStyle(); syncStyle(); drawLayout(); drawEffects(); draw(); drawGallery(); say("Settings applied."); } catch (e) { say("That isn't valid JSON: " + e.message); } };
+$("resetMfd").onclick = () => { MFD = defaultMfd(); loadStyle(); syncStyle(); drawLayout(); drawEffects(); draw(); drawGallery(); say("All MFD settings reset to defaults (ship overrides in the database are kept)."); };
+
+window.onerror = (m, s, l) => say("Script error: " + m + " (line " + l + ")");
+loadStyle(); fillSelectors(); syncStyle(); syncStates(); drawLayout(); drawEffects(); draw(); drawGallery();
+
+</script></body></html>

@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+# never commit: backups, logs, local data
+*.bak
+*.tmp
+*.log
+dist/

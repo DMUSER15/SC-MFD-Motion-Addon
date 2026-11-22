@@ -1,0 +1,167 @@
+{
+ "contract": {
+  "max": 1,
+  "min": 1
+ },
+ "date": "2026-11-22",
+ "files": {
+  ".gitattributes": {
+   "role": "doc",
+   "sha256": "ce832cbd5b9813df479b4a2693b9b1a39fdae91dda28bbba43a509b735dd5501"
+  },
+  ".gitignore": {
+   "role": "doc",
+   "sha256": "cd2ac73b0b9129f63f3d9c8631ffc2296c1866415f87834c146498488f62d56b"
+  },
+  "CHANGELOG.md": {
+   "role": "doc",
+   "sha256": "ab78301908a6c5b2f89c3e08603bec05205b8241fed58e7425800dc4da35529b"
+  },
+  "LICENSE": {
+   "role": "doc",
+   "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "README.md": {
+   "role": "doc",
+   "sha256": "bccf6a4289e9dbee9d2d59569be538409068b58a221cec0a6b8fd339da53dc9e"
+  },
+  "addon.json": {
+   "role": "runtime",
+   "sha256": "32cc873901affe69488b43a2b2a3df564559b5611a63b908a736f786c29b6e5a"
+  },
+  "compat/sc_mfd_tee.py": {
+   "role": "compat",
+   "sha256": "ee05042ee5b5a7999fb5b09017de5fe0dd253fe070110345034c34a94be1b5dd"
+  },
+  "config/items.default.json": {
+   "role": "default",
+   "sha256": "6e0e3e69894215b448cbc7aee4a3733e3c980037c51b013664cfdad36d9e9e89"
+  },
+  "config/mfd.default.json": {
+   "role": "default",
+   "sha256": "cb856e9922ef3e28c49627d62ed3a817f9619281c9050b4c15c5794718832b43"
+  },
+  "config/sc_mfd_shipdb.json": {
+   "role": "default",
+   "sha256": "cf7a17f316786ee3cd5b5d984ac522722653182b4738cd1ce6dbe35ca8bf76ac"
+  },
+  "config/sc_wireframes.json": {
+   "role": "default",
+   "sha256": "fb43941c67976b0d5d4178cc48a758b583b0506167983c5a2bdae9c893ac7102"
+  },
+  "contract/CONTRACT.md": {
+   "role": "doc",
+   "sha256": "020354f2177dfe26efa3d2b18a1ec18986466d8f6885ff6620f66004f03b59db"
+  },
+  "contract/sc_fields.fallback.json": {
+   "role": "contract",
+   "sha256": "dde5de0f4b861c954b42968d0024c117abbdf80815fc33c8f1d2f9d0187bfdc5"
+  },
+  "docs/MFD.md": {
+   "role": "doc",
+   "sha256": "a398aa264d309ab8d5547d05057aec8f87e30dece952e8f3c9203b0ab91b6be2"
+  },
+  "install/sc_mfd_install.py": {
+   "role": "install",
+   "sha256": "2844fba6273aeb654b794eebc0c2f76cab8e0505fc924b2ead3e6469cbf08581"
+  },
+  "sc_mfd.py": {
+   "role": "runtime",
+   "sha256": "5a7dc4d33aa92d59aeae580a3fdea40def74fc64a67b3afe15673b97d3590ac0"
+  },
+  "sc_mfd_start.py": {
+   "role": "runtime",
+   "sha256": "fb5e635ffc551394d7682a973a5d2158d66ea8cda7c801188427266092f00d66"
+  },
+  "scmfd/__init__.py": {
+   "role": "runtime",
+   "sha256": "a2fd06f8f87c8869aef783a4e194f72075580942d0d5f66be8ffe79dd8573143"
+  },
+  "scmfd/actions.py": {
+   "role": "runtime",
+   "sha256": "9dc92af3ac68a70cf541042a8bce7dca6e304885476b7b14801f450d70036a03"
+  },
+  "scmfd/app.py": {
+   "role": "runtime",
+   "sha256": "69d74ba69bbdc161ad10367b9918b9af442ac870ac2455b7943e5b73b531da4f"
+  },
+  "scmfd/bridge.py": {
+   "role": "runtime",
+   "sha256": "123e1c305893e7ea24542d2db2d742be307e6791380c9b0da55f14ae5c1c61ee"
+  },
+  "scmfd/catalog.py": {
+   "role": "runtime",
+   "sha256": "b72ad3def33337b5db7709f0da80cca3035604595fb2cdbf0c41de54fabd5a15"
+  },
+  "scmfd/config.py": {
+   "role": "runtime",
+   "sha256": "db8f4a56a9590f85a4714d826ecb097766bfaa7a6e8a43802341d3bf436804fd"
+  },
+  "scmfd/core.py": {
+   "role": "runtime",
+   "sha256": "63d415f4dd19f5e6c2d3405f4c2d030f7abbefecae0e870b5fe7d9e21e87cefd"
+  },
+  "scmfd/crashlog.py": {
+   "role": "runtime",
+   "sha256": "21d42ab272ce28d5a0e7d832d959afd6e5ecaae237e1ee387dc423437b30a1a5"
+  },
+  "scmfd/editor.py": {
+   "role": "runtime",
+   "sha256": "5ea9222215f92ba7f6c6e1f7befbcb1b2710162dcf1da63f03bd4c1decb0b3a5"
+  },
+  "scmfd/fielddb.py": {
+   "role": "runtime",
+   "sha256": "0811947e3965deeae2ae49293e88625ed22eccc754ef696cf1a9da3d75d02d05"
+  },
+  "scmfd/fsutil.py": {
+   "role": "runtime",
+   "sha256": "fb94c0d3b1942a162ac7e8ad04273e1a892758c7a3ba45c6868d2649bc198c3a"
+  },
+  "scmfd/logviewer.py": {
+   "role": "runtime",
+   "sha256": "00925b93c3be4b3b52659aa5bfd6fd567a5c6a837cbc56cdfc5731522c6309a2"
+  },
+  "scmfd/paths.py": {
+   "role": "runtime",
+   "sha256": "c34d3253571180bd1f1609b2df0251e615c3e2bb0bb2d27a180999ea1f7393fe"
+  },
+  "scmfd/procs.py": {
+   "role": "runtime",
+   "sha256": "a0712463786752e6c8c2dadc10f479cee28c7dbb51d2edb6b7719f409db96b39"
+  },
+  "scmfd/render.py": {
+   "role": "runtime",
+   "sha256": "8297c639716180b67ec02061acce41203afa141ff890b4c7d472386a386bdb49"
+  },
+  "scmfd/shipdb.py": {
+   "role": "runtime",
+   "sha256": "e9462e00034e4bb808c7e7db8e1ca15406ac89649e482cfc0165c911cee19592"
+  },
+  "scmfd/ships.py": {
+   "role": "runtime",
+   "sha256": "ff66ef84e592137c44725656e177962c5d7ee04756b64132dd2cb120a2cc1954"
+  },
+  "scmfd/sim.py": {
+   "role": "runtime",
+   "sha256": "9fbdc91262f999ba347d8d64734fa0a92b3120586ddeb9cd8e54baaf0d318769"
+  },
+  "scmfd/surface_deck.py": {
+   "role": "runtime",
+   "sha256": "2ff156e47fd54910b5fa5661414161d75a34196f67fd266ee5cab3f96c858cdd"
+  },
+  "scmfd/surface_qt.py": {
+   "role": "runtime",
+   "sha256": "b6e21e78627055a2fb6796d1bfc2120a9b4ee35c8e3edf290fd6a30b6499e5a3"
+  },
+  "scmfd/telemetry.py": {
+   "role": "runtime",
+   "sha256": "365792fee2e931f7938b15bfe19f586cd34be4022885f5b59b22a1e9bbb36466"
+  },
+  "tools/sc_mfd_configurator.html": {
+   "role": "tool",
+   "sha256": "b0b1cf4ac7544a39635fa3853a98d39008fb09e425bc4eb24d881da91613c374"
+  }
+ },
+ "name": "mfd",
+ "version": "0.4.10"
+}

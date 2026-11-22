@@ -1,0 +1,3049 @@
+{
+ "schema_version": 1,
+ "coordinates": "x -1 tail..+1 nose; y 0..1 fraction of half-width (outlines are the starboard half, mirrored); z height as fraction of half-length. Ship items in sc_mfd_shipdb.json use the same x and y.",
+ "default_style": {
+  "line_width": 3,
+  "line_color": "#35E0C2",
+  "line_opacity": 1.0,
+  "detail_width_ratio": 0.55,
+  "detail_opacity": 0.8,
+  "fill_color": "#35E0C2",
+  "fill_opacity": 0.0,
+  "background": "#06131A",
+  "background_opacity": 1.0,
+  "icon_size": 0.08,
+  "icon_outline": "#06131A",
+  "icon_colors": {
+   "off": "#5F6B73",
+   "armed": "#F5B83D",
+   "firing": "#F05252",
+   "gear_down": "#4ADE80",
+   "gear_moving": "#F5B83D",
+   "vtol_on": "#38BDF8",
+   "utility": "#C084FC",
+   "access": "#E5E7EB"
+  },
+  "show": {
+   "gear": true,
+   "weapons": true,
+   "turrets": true,
+   "utility": true,
+   "vtol": true,
+   "access": false
+  },
+  "view": {
+   "mode": "top",
+   "yaw": 35,
+   "pitch": 30
+  },
+  "margin": 0.08
+ },
+ "wireframes": {
+  "hoverbike": {
+   "id": "hoverbike",
+   "name": "Hoverbike",
+   "aspect": 0.3,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.15
+      ],
+      [
+       0.7,
+       0.45
+      ],
+      [
+       0.2,
+       0.6
+      ],
+      [
+       -0.4,
+       0.6
+      ],
+      [
+       -0.8,
+       0.5
+      ],
+      [
+       -1,
+       0.25
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.084,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.1,
+       0
+      ],
+      [
+       0.1,
+       0.35
+      ],
+      [
+       -0.35,
+       0.35
+      ],
+      [
+       -0.35,
+       0
+      ]
+     ],
+     "z_top": 0.24,
+     "z_bottom": 0.14,
+     "mirror": true,
+     "name": "seat"
+    }
+   ],
+   "gear": [
+    [
+     0.6,
+     0.3
+    ],
+    [
+     -0.6,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "X1, Nox, Pulse, Dragonfly, HoverQuad"
+  },
+  "power_suit": {
+   "id": "power_suit",
+   "name": "Power suit",
+   "aspect": 0.9,
+   "parts": [
+    {
+     "outline": [
+      [
+       0.6,
+       0.2
+      ],
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.1,
+       0.55
+      ],
+      [
+       -0.5,
+       0.5
+      ],
+      [
+       -0.6,
+       0.2
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.55,
+       0.65
+      ],
+      [
+       0.55,
+       0.95
+      ],
+      [
+       -0.25,
+       0.95
+      ],
+      [
+       -0.25,
+       0.65
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": -0.1,
+     "mirror": true,
+     "name": "arm"
+    }
+   ],
+   "gear": [
+    [
+     0.0,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "ATLS family"
+  },
+  "snub_pod": {
+   "id": "snub_pod",
+   "name": "Snub pod",
+   "aspect": 0.75,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.1
+      ],
+      [
+       0.8,
+       0.4
+      ],
+      [
+       0.3,
+       0.55
+      ],
+      [
+       -0.4,
+       0.55
+      ],
+      [
+       -0.8,
+       0.4
+      ],
+      [
+       -1,
+       0.15
+      ]
+     ],
+     "z_top": 0.2,
+     "z_bottom": -0.12,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.1,
+       0.5
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       -0.3,
+       1
+      ],
+      [
+       -0.45,
+       0.5
+      ]
+     ],
+     "z_top": 0.06,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "stub wing"
+    },
+    {
+     "outline": [
+      [
+       0.35,
+       0
+      ],
+      [
+       0.35,
+       0.2
+      ],
+      [
+       0.85,
+       0.2
+      ],
+      [
+       0.85,
+       0
+      ]
+     ],
+     "z_top": 0.28,
+     "z_bottom": 0.168,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.55,
+     0
+    ],
+    [
+     -0.5,
+     0.4
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Fury, P-52, P-72, 85X, Pitbull, MPUV"
+  },
+  "delta_fighter": {
+   "id": "delta_fighter",
+   "name": "Delta fighter",
+   "aspect": 0.95,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.04
+      ],
+      [
+       0.6,
+       0.14
+      ],
+      [
+       0.1,
+       0.38
+      ],
+      [
+       -0.6,
+       0.95
+      ],
+      [
+       -0.82,
+       0.95
+      ],
+      [
+       -0.9,
+       0.38
+      ],
+      [
+       -1,
+       0.2
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": -0.072,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.08
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       0.65,
+       0
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": 0.132,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.6,
+     0
+    ],
+    [
+     -0.4,
+     0.3
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0.12
+     ],
+     [
+      -0.95,
+      0,
+      0.12
+     ]
+    ],
+    [
+     [
+      0.1,
+      0.38,
+      0.08
+     ],
+     [
+      -0.6,
+      0.9,
+      0.05
+     ]
+    ]
+   ],
+   "example_ships": "Gladius, Sabre, Arrow, Talon, Eclipse, Gladiator, Hawk"
+  },
+  "straight_wing_fighter": {
+   "id": "straight_wing_fighter",
+   "name": "Straight-wing fighter",
+   "aspect": 1.0,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.06
+      ],
+      [
+       0.6,
+       0.16
+      ],
+      [
+       -1,
+       0.2
+      ]
+     ],
+     "z_top": 0.16,
+     "z_bottom": -0.096,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.25,
+       0.15
+      ],
+      [
+       0.25,
+       1
+      ],
+      [
+       -0.15,
+       1
+      ],
+      [
+       -0.25,
+       0.15
+      ]
+     ],
+     "z_top": 0.06,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "wing"
+    },
+    {
+     "outline": [
+      [
+       -0.75,
+       0.15
+      ],
+      [
+       -0.75,
+       0.45
+      ],
+      [
+       -1,
+       0.45
+      ],
+      [
+       -1,
+       0.15
+      ]
+     ],
+     "z_top": 0.1,
+     "z_bottom": 0,
+     "mirror": true,
+     "name": "tail"
+    },
+    {
+     "outline": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.75,
+       0.1
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "z_top": 0.26,
+     "z_bottom": 0.156,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.55,
+     0
+    ],
+    [
+     -0.2,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Hornets, F8 Lightning, Hurricane, Buccaneer, Wolf, Meteor"
+  },
+  "wide_span_fighter": {
+   "id": "wide_span_fighter",
+   "name": "Wide-span fighter",
+   "aspect": 1.3,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.05
+      ],
+      [
+       0.5,
+       0.12
+      ],
+      [
+       -1,
+       0.15
+      ]
+     ],
+     "z_top": 0.15,
+     "z_bottom": -0.09,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.15,
+       0.1
+      ],
+      [
+       -0.05,
+       1
+      ],
+      [
+       -0.35,
+       1
+      ],
+      [
+       -0.4,
+       0.1
+      ]
+     ],
+     "z_top": 0.1,
+     "z_bottom": 0.04,
+     "mirror": true,
+     "name": "upper wing"
+    },
+    {
+     "outline": [
+      [
+       0.05,
+       0.1
+      ],
+      [
+       -0.15,
+       0.85
+      ],
+      [
+       -0.4,
+       0.85
+      ],
+      [
+       -0.45,
+       0.1
+      ]
+     ],
+     "z_top": -0.04,
+     "z_bottom": -0.1,
+     "mirror": true,
+     "name": "lower wing"
+    },
+    {
+     "outline": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.3,
+       0.07
+      ],
+      [
+       0.7,
+       0.07
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "z_top": 0.24,
+     "z_bottom": 0.144,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.5,
+     0
+    ],
+    [
+     -0.3,
+     0.2
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Scorpius, Ares"
+  },
+  "slender_light_plane": {
+   "id": "slender_light_plane",
+   "name": "Slender light plane",
+   "aspect": 0.5,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.04
+      ],
+      [
+       0.7,
+       0.18
+      ],
+      [
+       0.3,
+       0.22
+      ],
+      [
+       -1,
+       0.18
+      ]
+     ],
+     "z_top": 0.18,
+     "z_bottom": -0.108,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.05,
+       1
+      ],
+      [
+       -0.15,
+       1
+      ],
+      [
+       -0.25,
+       0.2
+      ]
+     ],
+     "z_top": 0.06,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "wing"
+    },
+    {
+     "outline": [
+      [
+       -0.8,
+       0.2
+      ],
+      [
+       -0.9,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ],
+      [
+       -1,
+       0.2
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": 0,
+     "mirror": true,
+     "name": "tail"
+    },
+    {
+     "outline": [
+      [
+       0.35,
+       0
+      ],
+      [
+       0.35,
+       0.14
+      ],
+      [
+       0.75,
+       0.14
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "z_top": 0.28,
+     "z_bottom": 0.168,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.7,
+     0
+    ],
+    [
+     -0.1,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Aurora, 100 series, Herald, Mantis, Guardian"
+  },
+  "compact_plane": {
+   "id": "compact_plane",
+   "name": "Compact plane",
+   "aspect": 0.8,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.06
+      ],
+      [
+       0.6,
+       0.25
+      ],
+      [
+       -1,
+       0.3
+      ]
+     ],
+     "z_top": 0.18,
+     "z_bottom": -0.108,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.15,
+       0.3
+      ],
+      [
+       -0.05,
+       1
+      ],
+      [
+       -0.35,
+       1
+      ],
+      [
+       -0.4,
+       0.3
+      ]
+     ],
+     "z_top": 0.07,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "wing"
+    },
+    {
+     "outline": [
+      [
+       0.25,
+       0
+      ],
+      [
+       0.25,
+       0.16
+      ],
+      [
+       0.7,
+       0.16
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "z_top": 0.28,
+     "z_bottom": 0.168,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.65,
+     0
+    ],
+    [
+     -0.15,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Mustang, Avenger, 300 series, Razor, M50, M80"
+  },
+  "mining_salvage_arms": {
+   "id": "mining_salvage_arms",
+   "name": "Mining / salvage arms",
+   "aspect": 0.6,
+   "parts": [
+    {
+     "outline": [
+      [
+       0.4,
+       0.3
+      ],
+      [
+       0.3,
+       0.55
+      ],
+      [
+       -0.85,
+       0.55
+      ],
+      [
+       -1,
+       0.35
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       1,
+       0.12
+      ],
+      [
+       1,
+       0.32
+      ],
+      [
+       0.35,
+       0.38
+      ],
+      [
+       0.35,
+       0.15
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": 0,
+     "mirror": true,
+     "name": "arm"
+    },
+    {
+     "outline": [
+      [
+       0.95,
+       0.0
+      ],
+      [
+       0.95,
+       0.12
+      ],
+      [
+       0.8,
+       0.12
+      ],
+      [
+       0.8,
+       0.0
+      ]
+     ],
+     "z_top": 0.1,
+     "z_bottom": 0,
+     "mirror": false,
+     "name": "tool head"
+    }
+   ],
+   "gear": [
+    [
+     0.25,
+     0.45
+    ],
+    [
+     -0.75,
+     0.45
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Prospector, Golem, Vulture, Fortune, Salvation"
+  },
+  "shuttle_pod": {
+   "id": "shuttle_pod",
+   "name": "Shuttle / scout pod",
+   "aspect": 0.7,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.2
+      ],
+      [
+       0.8,
+       0.6
+      ],
+      [
+       0.4,
+       0.75
+      ],
+      [
+       -0.8,
+       0.75
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       -0.4,
+       0.75
+      ],
+      [
+       -0.4,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       0.75
+      ]
+     ],
+     "z_top": 0.18,
+     "z_bottom": -0.05,
+     "mirror": true,
+     "name": "engine pod"
+    },
+    {
+     "outline": [
+      [
+       0.55,
+       0
+      ],
+      [
+       0.55,
+       0.3
+      ],
+      [
+       0.9,
+       0.3
+      ],
+      [
+       0.9,
+       0
+      ]
+     ],
+     "z_top": 0.38,
+     "z_bottom": 0.22799999999999998,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.6,
+     0.4
+    ],
+    [
+     -0.6,
+     0.5
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Cutter, Pisces, Intrepid, Skylark, Terrapin"
+  },
+  "twin_boom": {
+   "id": "twin_boom",
+   "name": "Twin-boom heavy fighter",
+   "aspect": 1.0,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.08
+      ],
+      [
+       0.5,
+       0.25
+      ],
+      [
+       -0.35,
+       0.25
+      ],
+      [
+       -0.45,
+       0.1
+      ]
+     ],
+     "z_top": 0.2,
+     "z_bottom": -0.12,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.6,
+       0.55
+      ],
+      [
+       0.6,
+       0.8
+      ],
+      [
+       -1,
+       0.8
+      ],
+      [
+       -1,
+       0.55
+      ]
+     ],
+     "z_top": 0.16,
+     "z_bottom": -0.08,
+     "mirror": true,
+     "name": "boom"
+    },
+    {
+     "outline": [
+      [
+       0.1,
+       0.25
+      ],
+      [
+       0.1,
+       0.55
+      ],
+      [
+       -0.2,
+       0.55
+      ],
+      [
+       -0.2,
+       0.25
+      ]
+     ],
+     "z_top": 0.08,
+     "z_bottom": 0,
+     "mirror": true,
+     "name": "wing root"
+    },
+    {
+     "outline": [
+      [
+       0.4,
+       0
+      ],
+      [
+       0.4,
+       0.12
+      ],
+      [
+       0.85,
+       0.12
+      ],
+      [
+       0.85,
+       0
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": 0.18,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.65,
+     0
+    ],
+    [
+     -0.6,
+     0.67
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Vanguard"
+  },
+  "long_gunship": {
+   "id": "long_gunship",
+   "name": "Long gunship",
+   "aspect": 0.6,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.08
+      ],
+      [
+       0.7,
+       0.25
+      ],
+      [
+       0.2,
+       0.35
+      ],
+      [
+       -1,
+       0.35
+      ]
+     ],
+     "z_top": 0.25,
+     "z_bottom": -0.15,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.1,
+       0.35
+      ],
+      [
+       0.1,
+       0.75
+      ],
+      [
+       -0.6,
+       0.75
+      ],
+      [
+       -0.6,
+       0.35
+      ]
+     ],
+     "z_top": 0.08,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "wing"
+    },
+    {
+     "outline": [
+      [
+       -0.1,
+       0.75
+      ],
+      [
+       -0.1,
+       1
+      ],
+      [
+       -0.65,
+       1
+      ],
+      [
+       -0.65,
+       0.75
+      ]
+     ],
+     "z_top": 0.16,
+     "z_bottom": -0.1,
+     "mirror": true,
+     "name": "engine nacelle"
+    },
+    {
+     "outline": [
+      [
+       0.55,
+       0
+      ],
+      [
+       0.55,
+       0.15
+      ],
+      [
+       0.9,
+       0.15
+      ],
+      [
+       0.9,
+       0
+      ]
+     ],
+     "z_top": 0.33,
+     "z_bottom": 0.198,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.75,
+     0
+    ],
+    [
+     -0.35,
+     0.6
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Redeemer, Retaliator, Valkyrie, Paladin, Asgard"
+  },
+  "broad_multirole": {
+   "id": "broad_multirole",
+   "name": "Broad multi-role",
+   "aspect": 0.95,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.15
+      ],
+      [
+       0.7,
+       0.45
+      ],
+      [
+       0,
+       0.7
+      ],
+      [
+       -0.6,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       0.3
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": -0.132,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.55,
+       0
+      ],
+      [
+       0.55,
+       0.2
+      ],
+      [
+       0.9,
+       0.2
+      ],
+      [
+       0.9,
+       0
+      ]
+     ],
+     "z_top": 0.32,
+     "z_bottom": 0.192,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.6,
+     0.2
+    ],
+    [
+     -0.65,
+     0.6
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0.22
+     ],
+     [
+      -0.95,
+      0,
+      0.22
+     ]
+    ],
+    [
+     [
+      0.7,
+      0.45,
+      0.15
+     ],
+     [
+      -0.95,
+      0.45,
+      0.15
+     ]
+    ]
+   ],
+   "example_ships": "Spirit, Corsair"
+  },
+  "medium_freighter": {
+   "id": "medium_freighter",
+   "name": "Medium freighter",
+   "aspect": 0.65,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.12
+      ],
+      [
+       0.7,
+       0.35
+      ],
+      [
+       -1,
+       0.42
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.2,
+       0.42
+      ],
+      [
+       0.2,
+       0.9
+      ],
+      [
+       -0.7,
+       0.9
+      ],
+      [
+       -0.7,
+       0.42
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.06,
+     "mirror": true,
+     "name": "engine wing"
+    },
+    {
+     "outline": [
+      [
+       -0.4,
+       0
+      ],
+      [
+       -0.4,
+       0.3
+      ],
+      [
+       -1,
+       0.3
+      ],
+      [
+       -1,
+       0
+      ]
+     ],
+     "z_top": 0.32,
+     "z_bottom": 0.3,
+     "mirror": false,
+     "name": "cargo roof"
+    },
+    {
+     "outline": [
+      [
+       0.6,
+       0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       0.95,
+       0.2
+      ],
+      [
+       0.95,
+       0
+      ]
+     ],
+     "z_top": 0.38,
+     "z_bottom": 0.22799999999999998,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.75,
+     0
+    ],
+    [
+     -0.6,
+     0.35
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Cutlass, Freelancer, Zeus, Nomad, MOLE, MOTH"
+  },
+  "rotating_wing": {
+   "id": "rotating_wing",
+   "name": "Rotating-wing",
+   "aspect": 0.7,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.08
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       -1,
+       0.25
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": -0.132,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.1,
+       0.3
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       -0.3,
+       1
+      ],
+      [
+       -0.3,
+       0.3
+      ]
+     ],
+     "z_top": 0.06,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "rotating wing"
+    },
+    {
+     "outline": [
+      [
+       0.45,
+       0
+      ],
+      [
+       0.45,
+       0.15
+      ],
+      [
+       0.85,
+       0.15
+      ],
+      [
+       0.85,
+       0
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": 0.18,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.6,
+     0
+    ],
+    [
+     -0.5,
+     0.25
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Reliant"
+  },
+  "spine_hauler": {
+   "id": "spine_hauler",
+   "name": "Spine hauler",
+   "aspect": 0.3,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.3
+      ],
+      [
+       0.85,
+       0.55
+      ],
+      [
+       0.7,
+       0.55
+      ],
+      [
+       0.7,
+       0.12
+      ],
+      [
+       -0.75,
+       0.12
+      ],
+      [
+       -0.75,
+       0.7
+      ],
+      [
+       -1,
+       0.7
+      ],
+      [
+       -1,
+       0.05
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": -0.072,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.6,
+       0.12
+      ],
+      [
+       0.6,
+       0.75
+      ],
+      [
+       0.3,
+       0.75
+      ],
+      [
+       0.3,
+       0.12
+      ]
+     ],
+     "z_top": 0.25,
+     "z_bottom": -0.2,
+     "mirror": true,
+     "name": "cargo"
+    },
+    {
+     "outline": [
+      [
+       0.25,
+       0.12
+      ],
+      [
+       0.25,
+       0.75
+      ],
+      [
+       -0.05,
+       0.75
+      ],
+      [
+       -0.05,
+       0.12
+      ]
+     ],
+     "z_top": 0.25,
+     "z_bottom": -0.2,
+     "mirror": true,
+     "name": "cargo"
+    },
+    {
+     "outline": [
+      [
+       -0.1,
+       0.12
+      ],
+      [
+       -0.1,
+       0.75
+      ],
+      [
+       -0.4,
+       0.75
+      ],
+      [
+       -0.4,
+       0.12
+      ]
+     ],
+     "z_top": 0.25,
+     "z_bottom": -0.2,
+     "mirror": true,
+     "name": "cargo"
+    }
+   ],
+   "gear": [
+    [
+     0.85,
+     0.3
+    ],
+    [
+     0.1,
+     0.45
+    ],
+    [
+     -0.85,
+     0.5
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Hull A/B/C, Caterpillar, Ironclad"
+  },
+  "block_freighter": {
+   "id": "block_freighter",
+   "name": "Block freighter",
+   "aspect": 0.6,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.3
+      ],
+      [
+       0.85,
+       0.6
+      ],
+      [
+       0.6,
+       0.7
+      ],
+      [
+       -1,
+       0.7
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       -0.6,
+       0.7
+      ],
+      [
+       -0.6,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       0.7
+      ]
+     ],
+     "z_top": 0.18,
+     "z_bottom": -0.1,
+     "mirror": true,
+     "name": "engine pod"
+    },
+    {
+     "outline": [
+      [
+       0.7,
+       0
+      ],
+      [
+       0.7,
+       0.25
+      ],
+      [
+       0.95,
+       0.25
+      ],
+      [
+       0.95,
+       0
+      ]
+     ],
+     "z_top": 0.36,
+     "z_bottom": 0.216,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.7,
+     0.4
+    ],
+    [
+     -0.1,
+     0.55
+    ],
+    [
+     -0.8,
+     0.55
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "RAFT, Starlancer"
+  },
+  "wide_body_transport": {
+   "id": "wide_body_transport",
+   "name": "Wide-body transport",
+   "aspect": 0.75,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.2
+      ],
+      [
+       0.8,
+       0.35
+      ],
+      [
+       -0.8,
+       0.35
+      ],
+      [
+       -1,
+       0.2
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.3,
+       0.35
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       -0.3,
+       1
+      ],
+      [
+       -0.3,
+       0.35
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": 0.06,
+     "mirror": true,
+     "name": "wing"
+    },
+    {
+     "outline": [
+      [
+       -0.75,
+       0.3
+      ],
+      [
+       -0.9,
+       0.55
+      ],
+      [
+       -1,
+       0.55
+      ],
+      [
+       -1,
+       0.3
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": 0.2,
+     "mirror": true,
+     "name": "tail"
+    },
+    {
+     "outline": [
+      [
+       0.75,
+       0
+      ],
+      [
+       0.75,
+       0.2
+      ],
+      [
+       0.95,
+       0.2
+      ],
+      [
+       0.95,
+       0
+      ]
+     ],
+     "z_top": 0.36,
+     "z_bottom": 0.216,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.75,
+     0
+    ],
+    [
+     -0.1,
+     0.3
+    ],
+    [
+     -0.5,
+     0.3
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Hercules, Galaxy, Liberator, Mercury, Apollo, Hermes"
+  },
+  "starfarer_tanker": {
+   "id": "starfarer_tanker",
+   "name": "Bulbous tanker",
+   "aspect": 0.45,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.2
+      ],
+      [
+       0.8,
+       0.5
+      ],
+      [
+       0.5,
+       0.6
+      ],
+      [
+       -0.2,
+       0.6
+      ],
+      [
+       -0.4,
+       0.9
+      ],
+      [
+       -0.7,
+       0.9
+      ],
+      [
+       -0.9,
+       0.6
+      ],
+      [
+       -1,
+       0.4
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.7,
+       0
+      ],
+      [
+       0.7,
+       0.25
+      ],
+      [
+       0.95,
+       0.25
+      ],
+      [
+       0.95,
+       0
+      ]
+     ],
+     "z_top": 0.36,
+     "z_bottom": 0.216,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     -0.55,
+     0.6
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0.3
+     ],
+     [
+      -0.95,
+      0,
+      0.3
+     ]
+    ],
+    [
+     [
+      -0.4,
+      0.88,
+      0.2
+     ],
+     [
+      -0.4,
+      -0.88,
+      0.2
+     ]
+    ],
+    [
+     [
+      -0.7,
+      0.88,
+      0.2
+     ],
+     [
+      -0.7,
+      -0.88,
+      0.2
+     ]
+    ]
+   ],
+   "example_ships": "Starfarer"
+  },
+  "sleek_explorer": {
+   "id": "sleek_explorer",
+   "name": "Sleek explorer",
+   "aspect": 0.55,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.05
+      ],
+      [
+       0.6,
+       0.35
+      ],
+      [
+       0,
+       0.55
+      ],
+      [
+       -0.5,
+       0.55
+      ],
+      [
+       -0.75,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       0.25
+      ]
+     ],
+     "z_top": 0.2,
+     "z_bottom": -0.12,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.4,
+       0
+      ],
+      [
+       0.4,
+       0.15
+      ],
+      [
+       0.75,
+       0.15
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": 0.18,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.65,
+     0
+    ],
+    [
+     -0.2,
+     0.3
+    ],
+    [
+     -0.8,
+     0.7
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "400i, 600i, Carrack, Constellation, Tiburon"
+  },
+  "warship_capital": {
+   "id": "warship_capital",
+   "name": "Warship capital",
+   "aspect": 0.5,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.08
+      ],
+      [
+       0.4,
+       0.45
+      ],
+      [
+       -0.3,
+       0.55
+      ],
+      [
+       -0.6,
+       0.8
+      ],
+      [
+       -1,
+       0.8
+      ],
+      [
+       -1,
+       0.2
+      ]
+     ],
+     "z_top": 0.18,
+     "z_bottom": -0.108,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       -0.25,
+       0
+      ],
+      [
+       -0.25,
+       0.2
+      ],
+      [
+       -0.6,
+       0.2
+      ],
+      [
+       -0.6,
+       0
+      ]
+     ],
+     "z_top": 0.38,
+     "z_bottom": 0.18,
+     "mirror": true,
+     "name": "superstructure"
+    }
+   ],
+   "gear": [
+    [
+     0.4,
+     0.3
+    ],
+    [
+     -0.1,
+     0.35
+    ],
+    [
+     -0.7,
+     0.5
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Idris, Javelin, Polaris, Perseus, Hammerhead, Mauler"
+  },
+  "salvage_capital": {
+   "id": "salvage_capital",
+   "name": "Salvage capital",
+   "aspect": 0.75,
+   "parts": [
+    {
+     "outline": [
+      [
+       0.6,
+       0.3
+      ],
+      [
+       0.5,
+       0.55
+      ],
+      [
+       -0.85,
+       0.55
+      ],
+      [
+       -1,
+       0.35
+      ]
+     ],
+     "z_top": 0.3,
+     "z_bottom": -0.18,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       1,
+       0.06
+      ],
+      [
+       1,
+       0.2
+      ],
+      [
+       0.55,
+       0.28
+      ],
+      [
+       0.55,
+       0.06
+      ]
+     ],
+     "z_top": 0.15,
+     "z_bottom": 0,
+     "mirror": true,
+     "name": "claw arm"
+    },
+    {
+     "outline": [
+      [
+       -0.15,
+       0.55
+      ],
+      [
+       -0.15,
+       1
+      ],
+      [
+       -0.85,
+       1
+      ],
+      [
+       -0.85,
+       0.55
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.06,
+     "mirror": true,
+     "name": "sponson"
+    },
+    {
+     "outline": [
+      [
+       0.45,
+       0
+      ],
+      [
+       0.45,
+       0.2
+      ],
+      [
+       0.1,
+       0.2
+      ],
+      [
+       0.1,
+       0
+      ]
+     ],
+     "z_top": 0.42,
+     "z_bottom": 0.3,
+     "mirror": false,
+     "name": "bridge"
+    }
+   ],
+   "gear": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     -0.75,
+     0.75
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Reclaimer"
+  },
+  "luxury_yacht": {
+   "id": "luxury_yacht",
+   "name": "Luxury yacht",
+   "aspect": 0.4,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.05
+      ],
+      [
+       0.7,
+       0.35
+      ],
+      [
+       0.2,
+       0.6
+      ],
+      [
+       -0.4,
+       0.65
+      ],
+      [
+       -0.8,
+       1
+      ],
+      [
+       -1,
+       0.9
+      ],
+      [
+       -1,
+       0.3
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": -0.132,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       -0.2,
+       0.3
+      ],
+      [
+       -0.2,
+       0
+      ]
+     ],
+     "z_top": 0.34,
+     "z_bottom": 0.22,
+     "mirror": true,
+     "name": "upper deck"
+    }
+   ],
+   "gear": [
+    [
+     0.5,
+     0.3
+    ],
+    [
+     -0.5,
+     0.45
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "890 Jump"
+  },
+  "vanduul_crescent": {
+   "id": "vanduul_crescent",
+   "name": "Vanduul crescent",
+   "aspect": 0.75,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.05
+      ],
+      [
+       0.4,
+       0.15
+      ],
+      [
+       -1,
+       0.15
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.084,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.5,
+       0.15
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       -0.1,
+       0.9
+      ],
+      [
+       0.1,
+       0.5
+      ],
+      [
+       -0.2,
+       0.15
+      ]
+     ],
+     "z_top": 0.06,
+     "z_bottom": -0.02,
+     "mirror": true,
+     "name": "blade"
+    }
+   ],
+   "gear": [
+    [
+     0.5,
+     0
+    ],
+    [
+     -0.5,
+     0.15
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Blade, Glaive, Scythe, Stinger"
+  },
+  "xian_banu_organic": {
+   "id": "xian_banu_organic",
+   "name": "Alien organic (Xi'an, Banu, Tevarin)",
+   "aspect": 1.2,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.1
+      ],
+      [
+       0.7,
+       0.3
+      ],
+      [
+       0.4,
+       0.7
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       -0.3,
+       0.95
+      ],
+      [
+       -0.6,
+       0.6
+      ],
+      [
+       -1,
+       0.3
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.084,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.4,
+       0
+      ],
+      [
+       0.4,
+       0.12
+      ],
+      [
+       0.75,
+       0.12
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "z_top": 0.22,
+     "z_bottom": 0.132,
+     "mirror": true,
+     "name": "canopy"
+    }
+   ],
+   "gear": [
+    [
+     0.5,
+     0
+    ],
+    [
+     -0.4,
+     0.4
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0.14
+     ],
+     [
+      -0.95,
+      0,
+      0.14
+     ]
+    ],
+    [
+     [
+      0.4,
+      0.7,
+      0.08
+     ],
+     [
+      -0.3,
+      0.9,
+      0.06
+     ]
+    ]
+   ],
+   "example_ships": "Khartu-al, San'tok.yai, Defender, Prowler"
+  },
+  "gatac_flowing": {
+   "id": "gatac_flowing",
+   "name": "Gatac flowing",
+   "aspect": 0.9,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.1
+      ],
+      [
+       0.6,
+       0.4
+      ],
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0,
+       0.9
+      ],
+      [
+       -0.4,
+       1
+      ],
+      [
+       -0.7,
+       0.7
+      ],
+      [
+       -1,
+       0.4
+      ]
+     ],
+     "z_top": 0.2,
+     "z_bottom": -0.12,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       -0.3,
+       0.0
+      ],
+      [
+       -0.4,
+       0.25
+      ],
+      [
+       -0.9,
+       0.25
+      ],
+      [
+       -1,
+       0.0
+      ]
+     ],
+     "z_top": 0.36,
+     "z_bottom": 0.2,
+     "mirror": false,
+     "name": "dorsal fin"
+    }
+   ],
+   "gear": [
+    [
+     0.5,
+     0.2
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Syulen, Hyun, Railen, Tyilui"
+  },
+  "light_ground": {
+   "id": "light_ground",
+   "name": "Light ground vehicle",
+   "aspect": 0.6,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.6
+      ],
+      [
+       0.9,
+       0.8
+      ],
+      [
+       -0.9,
+       0.8
+      ],
+      [
+       -1,
+       0.6
+      ]
+     ],
+     "z_top": 0.25,
+     "z_bottom": -0.15,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.85,
+       0.8
+      ],
+      [
+       0.85,
+       1
+      ],
+      [
+       0.45,
+       1
+      ],
+      [
+       0.45,
+       0.8
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": -0.12,
+     "mirror": true,
+     "name": "wheel"
+    },
+    {
+     "outline": [
+      [
+       -0.45,
+       0.8
+      ],
+      [
+       -0.45,
+       1
+      ],
+      [
+       -0.85,
+       1
+      ],
+      [
+       -0.85,
+       0.8
+      ]
+     ],
+     "z_top": 0.12,
+     "z_bottom": -0.12,
+     "mirror": true,
+     "name": "wheel"
+    }
+   ],
+   "gear": [],
+   "details": [
+    [
+     [
+      0.95,
+      0,
+      0
+     ],
+     [
+      -0.95,
+      0,
+      0
+     ]
+    ]
+   ],
+   "example_ships": "Cyclone, Ursa, STV, UTV, PTV, Mule, ROC, Lynx"
+  },
+  "heavy_ground": {
+   "id": "heavy_ground",
+   "name": "Heavy ground vehicle",
+   "aspect": 0.45,
+   "parts": [
+    {
+     "outline": [
+      [
+       1,
+       0.6
+      ],
+      [
+       0.85,
+       0.82
+      ],
+      [
+       -1,
+       0.82
+      ]
+     ],
+     "z_top": 0.28,
+     "z_bottom": -0.168,
+     "mirror": true
+    },
+    {
+     "outline": [
+      [
+       0.95,
+       0.82
+      ],
+      [
+       0.95,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       0.82
+      ]
+     ],
+     "z_top": 0.14,
+     "z_bottom": -0.14,
+     "mirror": true,
+     "name": "track"
+    },
+    {
+     "outline": [
+      [
+       0.25,
+       0
+      ],
+      [
+       0.25,
+       0.4
+      ],
+      [
+       -0.35,
+       0.4
+      ],
+      [
+       -0.35,
+       0
+      ]
+     ],
+     "z_top": 0.42,
+     "z_bottom": 0.28,
+     "mirror": true,
+     "name": "turret"
+    }
+   ],
+   "gear": [],
+   "details": [
+    [
+     [
+      0.25,
+      0,
+      0.42
+     ],
+     [
+      1.15,
+      0,
+      0.42
+     ]
+    ]
+   ],
+   "example_ships": "Ballista, Nova, Centurion, Spartan, Storm, MTC, MDC"
+  }
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "version": 2,
+ "items": [
+  {
+   "key": "gear",
+   "field": "ev3.id92",
+   "label": "Landing gear",
+   "short": "GEAR",
+   "kind": "state",
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "up",
+     "text": "UP",
+     "glyph": "gear_up",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.25
+    },
+    {
+     "name": "moving",
+     "text": "TRANSIT",
+     "glyph": "gear_moving",
+     "fg": "#ffd070",
+     "bg": "#3a2a00",
+     "min": 0.25,
+     "max": 0.75,
+     "flash": true,
+     "flash_color": "#ffb000",
+     "flash_ms": 400
+    },
+    {
+     "name": "down",
+     "text": "DOWN",
+     "glyph": "gear_down",
+     "fg": "#7CFC00",
+     "bg": "#10300c",
+     "min": 0.75
+    }
+   ]
+  },
+  {
+   "key": "engines",
+   "field": "ev3.id4",
+   "label": "Engines",
+   "short": "ENG",
+   "kind": "state",
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "off",
+     "text": "OFF",
+     "glyph": "power",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.5
+    },
+    {
+     "name": "on",
+     "text": "ON",
+     "glyph": "power",
+     "fg": "#7CFC00",
+     "bg": "#10300c",
+     "min": 0.5
+    }
+   ]
+  },
+  {
+   "key": "vtol",
+   "field": "ev3.id42",
+   "label": "VTOL",
+   "short": "VTOL",
+   "kind": "state",
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "off",
+     "text": "OFF",
+     "glyph": "vtol",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.02
+    },
+    {
+     "name": "moving",
+     "text": "MOVING",
+     "glyph": "vtol",
+     "fg": "#ffd070",
+     "bg": "#3a2a00",
+     "min": 0.02,
+     "max": 0.98,
+     "flash": true,
+     "flash_color": "#ffb000",
+     "flash_ms": 400
+    },
+    {
+     "name": "on",
+     "text": "ON",
+     "glyph": "vtol",
+     "fg": "#7CFC00",
+     "bg": "#10300c",
+     "min": 0.98
+    }
+   ]
+  },
+  {
+   "key": "speed",
+   "field": "ev3.id9",
+   "label": "Speed",
+   "short": "SPD",
+   "kind": "number",
+   "transform": "mag",
+   "unit": "m/s",
+   "fmt": "{:.0f}",
+   "min": 0,
+   "max": 1300,
+   "stale_s": 2,
+   "glyph": "arrow_up"
+  },
+  {
+   "key": "g_load",
+   "field": "ev3.id40",
+   "label": "G load",
+   "short": "G",
+   "kind": "number",
+   "transform": "mag",
+   "scale": 0.101936799,
+   "unit": "G",
+   "fmt": "{:.1f}",
+   "min": 0,
+   "max": 8,
+   "stale_s": 2
+  },
+  {
+   "key": "atmosphere",
+   "field": "ev3.id39",
+   "label": "Atmosphere",
+   "short": "ATMO",
+   "kind": "state",
+   "transform": "mag",
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "space",
+     "text": "SPACE",
+     "glyph": "ring",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.01
+    },
+    {
+     "name": "atmo",
+     "text": "ATMO",
+     "glyph": "dot",
+     "fg": "#80d0ff",
+     "bg": "#0c2438",
+     "min": 0.01
+    }
+   ]
+  },
+  {
+   "key": "size_class",
+   "field": "ev3.id43",
+   "label": "Ship size class",
+   "short": "SIZE",
+   "kind": "number",
+   "fmt": "{:.0f}",
+   "min": 0,
+   "max": 8,
+   "stale_s": 2
+  },
+  {
+   "key": "boost",
+   "field": "ev4.id41",
+   "label": "Boost",
+   "short": "BOOST",
+   "kind": "state",
+   "debounce_ms": 250,
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "off",
+     "text": "OFF",
+     "glyph": "bolt",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.5
+    },
+    {
+     "name": "on",
+     "text": "ON",
+     "glyph": "bolt",
+     "fg": "#ffffff",
+     "bg": "#803000",
+     "min": 0.5
+    }
+   ]
+  },
+  {
+   "key": "under_fire",
+   "field": "ev4.id53",
+   "label": "Shield rumble",
+   "short": "FIRE",
+   "kind": "pulse",
+   "when": {
+    "min": 0.05
+   },
+   "hold_ms": 800,
+   "glyph": "warn"
+  },
+  {
+   "key": "shield_hit",
+   "field": "ev7.id40",
+   "label": "Shield hit",
+   "short": "SHLD",
+   "kind": "pulse",
+   "when": {
+    "min": 1e-09
+   },
+   "hold_ms": 600,
+   "glyph": "shield"
+  },
+  {
+   "key": "hull_damage",
+   "field": "ev7.id39",
+   "label": "Hull damage",
+   "short": "HULL",
+   "kind": "number",
+   "fmt": "{:.3f}",
+   "min": 0,
+   "max": 0.05,
+   "glyph": "hull"
+  },
+  {
+   "key": "hits",
+   "ev": 7,
+   "label": "Hits taken",
+   "short": "HITS",
+   "kind": "counter",
+   "glyph": "warn"
+  },
+  {
+   "key": "decoupled",
+   "field": "ev9.id38",
+   "label": "Decoupled",
+   "short": "DCPL",
+   "kind": "state",
+   "states": [
+    {
+     "name": "coupled",
+     "text": "COUPLED",
+     "glyph": "link",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "max": 0.5
+    },
+    {
+     "name": "decoupled",
+     "text": "DECOUPLED",
+     "glyph": "unlink",
+     "fg": "#ffd070",
+     "bg": "#3a2a00",
+     "min": 0.5
+    }
+   ]
+  },
+  {
+   "key": "role",
+   "field": "ev10.id38",
+   "label": "Role",
+   "short": "ROLE",
+   "kind": "state",
+   "states": [
+    {
+     "name": "foot",
+     "text": "ON FOOT",
+     "glyph": "person",
+     "fg": "#80d0ff",
+     "bg": "#0c2438",
+     "max": 0.5
+    },
+    {
+     "name": "pilot",
+     "text": "PILOT",
+     "glyph": "ship",
+     "fg": "#7CFC00",
+     "bg": "#10300c",
+     "min": 0.5,
+     "max": 1.5
+    },
+    {
+     "name": "operating",
+     "text": "OPERATING",
+     "glyph": "turret",
+     "fg": "#ffd070",
+     "bg": "#3a2a00",
+     "min": 1.5,
+     "max": 2.5
+    },
+    {
+     "name": "seated",
+     "text": "SEATED",
+     "glyph": "seat",
+     "fg": "#607080",
+     "bg": "#0c1218",
+     "min": 2.5
+    }
+   ]
+  },
+  {
+   "key": "ship",
+   "field": "ev1.id30",
+   "label": "Ship",
+   "short": "SHIP",
+   "kind": "text",
+   "glyph": "ship"
+  },
+  {
+   "key": "heart",
+   "field": "ev14.id38",
+   "label": "Heart rate",
+   "short": "BPM",
+   "kind": "number",
+   "unit": "bpm",
+   "fmt": "{:.0f}",
+   "min": 40,
+   "max": 180,
+   "stale_s": 5,
+   "glyph": "heart"
+  },
+  {
+   "key": "stance",
+   "field": "ev12.id45",
+   "label": "Stance",
+   "short": "STANCE",
+   "kind": "state",
+   "stale_s": 2,
+   "states": [
+    {
+     "name": "stand",
+     "text": "STAND",
+     "glyph": "person",
+     "fg": "#7CFC00",
+     "bg": "#10300c",
+     "max": 0.5
+    },
+    {
+     "name": "crouch",
+     "text": "CROUCH",
+     "glyph": "person",
+     "fg": "#ffd070",
+     "bg": "#3a2a00",
+     "min": 0.5,
+     "max": 1.5
+    },
+    {
+     "name": "prone",
+     "text": "PRONE",
+     "glyph": "person",
+     "fg": "#80d0ff",
+     "bg": "#0c2438",
+     "min": 1.5
+    }
+   ]
+  },
+  {
+   "key": "foot_speed",
+   "field": "ev12.id9",
+   "label": "On-foot speed",
+   "short": "WALK",
+   "kind": "number",
+   "transform": "mag",
+   "unit": "m/s",
+   "fmt": "{:.1f}",
+   "min": 0,
+   "max": 10,
+   "stale_s": 2
+  },
+  {
+   "key": "shots",
+   "field": "ev5.id104",
+   "label": "Shots fired",
+   "short": "SHOTS",
+   "kind": "counter",
+   "glyph": "dot"
+  },
+  {
+   "key": "countermeasures",
+   "field": "ev5.id171",
+   "label": "Countermeasures",
+   "short": "CM",
+   "kind": "counter",
+   "when": {
+    "eq": 2
+   },
+   "glyph": "flare"
+  },
+  {
+   "key": "missiles",
+   "field": "ev6.id104",
+   "label": "Missiles fired",
+   "short": "MSL",
+   "kind": "counter",
+   "glyph": "missile"
+  }
+ ]
+}
