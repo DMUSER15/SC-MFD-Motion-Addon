@@ -65,7 +65,7 @@ sc-mfd2 logs [show N | folder]
 
 Through the SC Motion control window (add-on **mfd2**), or by hand — see [docs/INSTALL.md](docs/INSTALL.md).
 
-## Status (0.2.0, dev branch)
+## Status (0.2.1, testing)
 
 | Part | State |
 |---|---|

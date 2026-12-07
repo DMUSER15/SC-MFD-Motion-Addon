@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased — MD-2 real-play fixes (on foot, keybinds)
+## 0.2.1 — Windows single screen, configurator start message, held keys (testing)
+- **MFD2 never covers your only screen** (VM 2026-12-07): with one screen and no screen setting, MFD2
+  took the whole desktop (top-most, no frame) and could not be closed. Windows: it now opens as a normal
+  window (move, resize, close it with X). Linux: it waits for a second screen and says so in the log.
+  Naming the screen in the configurator still fills it as before.
+- **The configurator says why it cannot open** (Windows message box): it needs OpenGL 2 (a graphics
+  driver); a VM without 3D graphics cannot open it.
+- **A held key is let go even when the page changes under your finger** (sweep 2026-12-07): the release
+  looked up the key at the touched cell on the *current* page, so a page switch while boost was held
+  could leave Left Shift down.
+
+## 0.2.0 — MD-2 real-play fixes (testing release mfd2-v0.2.0)
 - **On foot the MFD no longer keeps the last ship's layout**: leaving the seat now clears the
   ship name the game sent (ev1), so the On Foot page comes back instead of the last ship's page.
 - **Vehicle keys grey out on foot**: Flight, Systems, Combat, Quantum, Danger and Comms keys show

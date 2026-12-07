@@ -1,6 +1,6 @@
 {
  "name": "mfd2",
- "version": "0.2.0",
+ "version": "0.2.1",
  "date": "2026-12-07",
  "contract": {
   "min": 1,
@@ -13,7 +13,7 @@
  "files": {
   "CHANGELOG.md": {
    "role": "doc",
-   "sha256": "c979b14e69fdabc7e5468fdcddcfdffdb28341f10913ebb9e03ef19f1e058084"
+   "sha256": "d4ff4dec8a1c8c3d8036df60bf230b4f6d8b99f04f705c627dc72568e5cafe49"
   },
   "LICENSE": {
    "role": "doc",
@@ -21,11 +21,11 @@
   },
   "README.md": {
    "role": "doc",
-   "sha256": "b36bf202c5cf85f169b1d041617c959097555342c7cff048e0d4e78e91dcb242"
+   "sha256": "86ff60665b7e8242235d2a1b28c6209df38ad33829fb3ea14d7d6dd033e2cbef"
   },
   "addon.json": {
    "role": "runtime",
-   "sha256": "a84322b508d88d6de6f53ace24b33ddfbca275948e68ed738174331e14e2d7d3"
+   "sha256": "0c450b46843e682a049608f261b43bf435ddb582880259fedff52d8011316798"
   },
   "assets/fonts/DEJAVU-LICENSE.txt": {
    "role": "doc",
@@ -37,19 +37,19 @@
   },
   "bin/linux-x86_64/sc-mfd2": {
    "role": "runtime",
-   "sha256": "d63dce2ab601a012a9286592221c47208d56b147e35291b3bf31f3cb0f509ab2"
+   "sha256": "c718b7fdd2802b1154f9b59a6fabdacca201fe4ac6a0a405d9614ccd9d1d3d2f"
   },
   "bin/linux-x86_64/sc-mfd2-config": {
    "role": "runtime",
-   "sha256": "93e658c9805004e8ddc7e79a081785a3d7aeb95328f3dfa4d1cae37bb675ff71"
+   "sha256": "84ba4a0c8ecc6eb014ffcafd7197b05b6def16deed5e5ab503c274e08cf6c7fb"
   },
   "bin/windows-x86_64/sc-mfd2-config.exe": {
    "role": "runtime",
-   "sha256": "1249048199f823dc25cea23b3c9bbef1398f8a24f0fe2f736b1a9966f98fdddc"
+   "sha256": "04d24dad0bd6db0ce67b6bf6e09c1d7fe72fb1ba814594486a0ac83348b99fe8"
   },
   "bin/windows-x86_64/sc-mfd2.exe": {
    "role": "runtime",
-   "sha256": "96958e175ef343d540f617ca0173d980c4c4aee19a207767cb7bfc14f851b7a1"
+   "sha256": "4e1857b6a18f726f7579aac3ccea1ed3ae48a4edf197d19763b00b2679e95098"
   },
   "config/mfd2.default.json": {
    "role": "default",
