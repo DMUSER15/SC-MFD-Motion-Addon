@@ -1,14 +1,45 @@
 {
  "schema": "sc-motion-addon",
- "name": "mfd",
- "title": "SC MFD (multi-function display)",
- "version": "0.4.10",
- "contract": {"min": 1, "max": 1},
- "platforms": ["linux", "windows"],
- "plan": ["{python}", "install/sc_mfd_install.py", "plan"],
- "install": ["{python}", "install/sc_mfd_install.py", "apply"],
- "remove": ["{python}", "install/sc_mfd_install.py", "remove"],
- "python_modules": {"required": ["PIL"], "optional": ["PySide6", "StreamDeck", "evdev"]},
- "taps": [{"name": "mfd", "port": 61704}],
- "menu": ["Start StarCitizen - Motion + MFD", "Star Citizen - MFD", "Star Citizen - MFD Configurator", "Star Citizen - MFD Error Logs"]
+ "name": "mfd2",
+ "title": "SC MFD2 (multi-function displays, Rust)",
+ "version": "0.2.0",
+ "contract": {
+  "min": 1,
+  "max": 1
+ },
+ "platforms": [
+  "linux",
+  "windows"
+ ],
+ "plan": [
+  "{python}",
+  "install/sc_mfd2_install.py",
+  "plan"
+ ],
+ "install": [
+  "{python}",
+  "install/sc_mfd2_install.py",
+  "apply"
+ ],
+ "remove": [
+  "{python}",
+  "install/sc_mfd2_install.py",
+  "remove"
+ ],
+ "python_modules": {
+  "required": [],
+  "optional": []
+ },
+ "taps": [
+  {
+   "name": "mfd2",
+   "port": 61706
+  }
+ ],
+ "menu": [
+  "Star Citizen - MFD2",
+  "Star Citizen - MFD2 Configurator",
+  "Star Citizen - MFD2 Check",
+  "Star Citizen - MFD2 Error Logs"
+ ]
 }

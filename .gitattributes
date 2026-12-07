@@ -1,8 +1,0 @@
-# Keep LF line endings on every checkout (Git for Windows would turn LF into CRLF and every
-# sha256 in release.json would then differ; bug fix B2 in 0.4.7).
-* text=auto eol=lf
-*.png binary
-*.jpg binary
-*.gif binary
-*.webp binary
-*.ico binary
