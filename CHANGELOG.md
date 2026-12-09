@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — page tabs open the page under your finger (testing)
+- **Page tabs open the page drawn under your finger** (user, Aurora Mk I, 2026-12-08): when a tab strip's
+  cells did not divide evenly by the pages, touches used a different split than the drawing. RSI (6-cell
+  column, 5 pages): SYS opened FLIGHT, COM opened SYSTEMS, NAV opened COMBAT, the top of VITALS opened
+  NAV. DRAKE (8 cells) had the same fault on 4 of its cells. Drawing and touch now use one function
+  (`grid::tab_span` / `grid::tab_at`); a test presses every cell of every default tab strip.
+
 ## 0.2.1 — Windows single screen, configurator start message, held keys (testing)
 - **MFD2 never covers your only screen** (VM 2026-12-07): with one screen and no screen setting, MFD2
   took the whole desktop (top-most, no frame) and could not be closed. Windows: it now opens as a normal

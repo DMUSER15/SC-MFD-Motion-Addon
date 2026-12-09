@@ -2,7 +2,7 @@
  "schema": "sc-motion-addon",
  "name": "mfd2",
  "title": "SC MFD2 (multi-function displays, Rust)",
- "version": "0.2.1",
+ "version": "0.2.2",
  "contract": {
   "min": 1,
   "max": 1

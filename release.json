@@ -1,7 +1,7 @@
 {
  "name": "mfd2",
- "version": "0.2.1",
- "date": "2026-12-07",
+ "version": "0.2.2",
+ "date": "2026-12-09",
  "contract": {
   "min": 1,
   "max": 1
@@ -13,7 +13,7 @@
  "files": {
   "CHANGELOG.md": {
    "role": "doc",
-   "sha256": "d4ff4dec8a1c8c3d8036df60bf230b4f6d8b99f04f705c627dc72568e5cafe49"
+   "sha256": "fa2879e27c9e0625c92d03c294f2fc2f29d3828beaa3809072142ecb911080be"
   },
   "LICENSE": {
    "role": "doc",
@@ -25,7 +25,7 @@
   },
   "addon.json": {
    "role": "runtime",
-   "sha256": "0c450b46843e682a049608f261b43bf435ddb582880259fedff52d8011316798"
+   "sha256": "a8e7bc6f18e75a94c33a5992380724ce874e998cbf90ca846f277cb8ae4b8d45"
   },
   "assets/fonts/DEJAVU-LICENSE.txt": {
    "role": "doc",
@@ -37,19 +37,19 @@
   },
   "bin/linux-x86_64/sc-mfd2": {
    "role": "runtime",
-   "sha256": "c718b7fdd2802b1154f9b59a6fabdacca201fe4ac6a0a405d9614ccd9d1d3d2f"
+   "sha256": "08dc31968da089c04300f026d3b7cac467699bc36a70fbdb9ddc53a97a961732"
   },
   "bin/linux-x86_64/sc-mfd2-config": {
    "role": "runtime",
-   "sha256": "84ba4a0c8ecc6eb014ffcafd7197b05b6def16deed5e5ab503c274e08cf6c7fb"
+   "sha256": "1dc209fc7c5542c0ed2fe88f909c78a7377b0631ed57683f815f73191a6881bb"
   },
   "bin/windows-x86_64/sc-mfd2-config.exe": {
    "role": "runtime",
-   "sha256": "04d24dad0bd6db0ce67b6bf6e09c1d7fe72fb1ba814594486a0ac83348b99fe8"
+   "sha256": "fd1a922907a675efdc38eb5f625cb552e7cc87c3f55f60251334686b24d5ce5a"
   },
   "bin/windows-x86_64/sc-mfd2.exe": {
    "role": "runtime",
-   "sha256": "4e1857b6a18f726f7579aac3ccea1ed3ae48a4edf197d19763b00b2679e95098"
+   "sha256": "f95ff055397731ce8f621133714bdb4459cb79e32ab57f6ac1685bd5479b792e"
   },
   "config/mfd2.default.json": {
    "role": "default",
